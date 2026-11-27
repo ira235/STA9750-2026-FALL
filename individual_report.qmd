@@ -5,64 +5,91 @@ format:
   html:
     code-fold: true
     code-summary: "Show code"
+    code-tools: true
     toc: true
+    toc-location: left
+    number-sections: true
     df-print: kable
+    fig-align: center
 execute:
   warning: false
   message: false
 ---
 
+```{css}
+/*| echo: false */
+.barrel-hero { text-align: center; margin: 0.5rem 0 1.5rem; }
+```
+
+::: {.barrel-hero}
+![](images/oil_barrel.svg){width="160px" fig-alt="Illustration of a red oil barrel"}
+:::
+
+
+```{css}
+
+
+body, #quarto-content { background-color: #ffffff !important; }
+
+#quarto-sidebar-toc-left, .sidebar.toc-left {
+  background-color: #0b0b0b !important;
+  min-height: 100vh;
+  padding: 1.5rem 1rem !important;
+}
+#TOC a, nav#TOC a, #toc-title { color: #d0d0d0 !important; }
+#TOC a.active, nav#TOC a.active { color: #f28b82 !important; }
+#TOC .header-section-number { color: #8a8a8a !important; }
+
+main.content {
+  padding: 1.5rem 2.5rem !important;
+  max-width: 980px;
+}
+
+
+.barrel-hero { text-align: center; margin: 0.5rem 0 1.5rem; }
+```
+
+
+::: {.callout-tip}
+## Key findings
+
+- The 2026 gasoline price shock was larger than the 2022 spike, but real grocery spending declined less and recovered faster.
+- Real non-gas retail spending remained relatively stable during both episodes.
+- After adjusting for inflation, the regression analysis, using a moving block bootstrap to estimate uncertainty, found no statistically significant relationship between gas price growth and real retail or grocery spending growth.
+- At the national level, consumers maintained their store purchases despite higher gasoline costs. However, these overall trends may hide spending cutbacks among lower-income households.
+
+
+**Note on Real Spending:** Throughout this analysis, "real" spending refers to consumer spending adjusted for inflation. This allows us to measure changes in the amount of goods consumers purchase rather than changes caused simply by higher prices. For example, if grocery spending increases by 5% but grocery prices also increase by 5%, real grocery spending remains roughly unchanged.
+:::
+
 ## Background and Motivation
 
-Our team's overarching question is: **How did the 2026 rise in oil prices
-influence U.S. consumer spending and transportation?** Each teammate takes one
-channel through which an oil shock reaches households: restaurant spending,
-credit card use, vehicle miles traveled, and public transit ridership. My
-question covers the largest channel of all: **how do oil price changes affect
-consumer behavior in retail and grocery?**
+# Crude Awakening: How Did the 2026 Rise in Oil Prices Influence U.S. Consumer Spending and Transportation?
 
-The intuition is simple. Gasoline is a hard-to-avoid expense. Most people
-still have to drive to work and to the store when prices jump, so every extra
-dollar spent at the pump is a dollar that can't be spent somewhere else. If that
-squeeze is real, it should show up first in retail and grocery, the two biggest
-categories of everyday spending. Grocery is especially interesting because it
-is semi-essential: households can trade down (store brands, fewer extras) but
-cannot stop buying food.
+Our overarching research question is:**How did the 2026 rise in oil prices influence U.S. consumer spending and transportation?**
 
-Prior work gives mixed signals. Gelman et al. (2023), using detailed household
-transaction data, find that gasoline price changes significantly affect how
-households spend. Aglar (2026) finds that gasoline price shocks in California
-were associated with reduced retail and food spending. On the other hand, the
-Kansas City Fed (2021) describes a link between oil prices and consumer spending
-that has *evolved* over time, as U.S. oil production roughly doubled over two
-decades and the economy became less dependent on imported oil. Whether a large
-shock still bites in 2026 is an open, empirical question.
+Each group member examines a different channel through which an oil price shock can affect households: restaurant spending, credit card use, vehicle miles traveled, and public transit ridership. My focus is on retail and grocery spending:
 
-I approach it in three steps:
+**How do changes in oil prices affect consumer behavior in retail and grocery markets?**
 
-1. **Describe** how real (inflation-adjusted) retail and grocery spending moved
-   as gas prices rose in 2026.
-2. **Benchmark** the 2026 episode against the 2022 spike, the most recent
-   comparable shock.
-3. **Quantify** the relationship with a regression that controls for inflation,
-   using a block bootstrap to measure uncertainty honestly.
+Gasoline is a necessary expense for most households. When prices rise, consumers have less money available for other purchases, which may lead to lower spending in retail and grocery categories. Grocery spending is particularly important because food is a necessity, although households can adjust their budgets by purchasing cheaper alternatives.
+
+Previous research has found mixed evidence. Gelman et al. (2023) show that changes in gasoline prices significantly affect household spending, while Aglar (2026) finds that gasoline price increases in California were associated with lower retail and food spending. However, the Kansas City Fed (2021) suggests that the relationship between oil prices and consumer spending has changed over time as U.S. oil production increased and dependence on imported oil declined. This raises the question of whether higher gasoline prices continue to affect consumer spending in 2026.
+
+To explore this relationship, I take three approaches:
+
+**1. Examine** changes in inflation-adjusted retail and grocery spending as gasoline prices increased in 2026.
+**2. Compare** the 2026 episode with the 2022 gasoline price spike.
+**3. Estimate** the relationship using a regression model that accounts for inflation, with a block bootstrap to assess uncertainty.
 
 ## Setup
 
-This report is fully reproducible. The first chunk installs any missing packages,
-and all data are pulled from the FRED API at render time (then cached locally in
-`data/sq1/` so re-renders are fast).
-
-**API key:** the FRED API needs a free key
-(<https://fred.stlouisfed.org/docs/api/api_key.html>). The key is read from the
-environment variable `FRED_API_KEY` and is never written in this file. If no key
-is found, the code falls back to FRED's public CSV download so it still runs on
-any machine.
+The first code chunk installs any missing packages. All data are retrieved from the FRED API at render time and cached in `data/sq1/` to avoid unnecessary downloads. The API key ([FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html)) is read from the `FRED_API_KEY` environment variable and is never stored in the code. If no API key is available, the script uses FRED's public CSV download as a fallback, allowing it to run on any machine.
 
 ```{r}
 #| label: setup
 
-required_pkgs <- c("tidyverse", "httr2", "lubridate", "scales", "gt")
+required_pkgs <- c("tidyverse", "httr2", "lubridate", "scales", "gt", "plotly")
 missing_pkgs  <- setdiff(required_pkgs, rownames(installed.packages()))
 if (length(missing_pkgs) > 0) install.packages(missing_pkgs)
 invisible(lapply(required_pkgs, library, character.only = TRUE))
@@ -79,14 +106,12 @@ dir.create(DATA_DIR, showWarnings = FALSE, recursive = TRUE)
 ```{r}
 #| label: fred-helper
 
-#' Download one FRED series, caching it as a CSV.
-#'
+
 #' @param series_id FRED series ID, e.g. "RSGCS"
 #' @param start     first observation date (YYYY-MM-DD)
 #' @param refresh   TRUE forces a fresh download even if a cached file exists
 #' @return tibble with columns date, value, series_id
 get_fred_series <- function(series_id, start = START_DATE, refresh = FALSE) {
-  # Start date is part of the file name, so changing START_DATE triggers a fresh download
   cache_file <- file.path(DATA_DIR, paste0(series_id, "_", start, ".csv"))
 
   if (file.exists(cache_file) && !refresh) {
@@ -114,7 +139,6 @@ get_fred_series <- function(series_id, start = START_DATE, refresh = FALSE) {
       value = map_chr(obs, "value")
     )
   } else {
-    # Fallback: public CSV endpoint (no key needed)
     message("FRED_API_KEY not set; using public CSV for ", series_id)
     out <- read_csv(
       paste0("https://fred.stlouisfed.org/graph/fredgraph.csv?id=", series_id),
@@ -136,27 +160,23 @@ get_fred_series <- function(series_id, start = START_DATE, refresh = FALSE) {
 }
 ```
 
-The series below cover the three pieces of SQ1: the oil and gas price "shock,"
-grocery spending, and broader retail spending. Restaurant sales (SQ2) and
-revolving credit (SQ3) are left to teammates to avoid overlap.
+The data series below cover the three parts of  **SQ1: How do changes in oil prices affect consumer spending on retail and groceries?**
 
-**Where the data come from.** All series are retrieved through FRED, but each
-originates with a federal statistical agency:
+#### Data Sources
 
-- **Retail sales** come from the U.S. Census Bureau's *Advance Monthly Retail
-  Trade Survey*, a sample of retail firms benchmarked to the larger Monthly
-  Retail Trade Survey. Values are monthly, in millions of dollars, seasonally
-  adjusted. The most recent months are advance estimates and get revised as
-  fuller survey data arrive.
-- **Gasoline prices** come from the EIA's weekly survey of retail gasoline
-  stations, reported as a national average price per gallon of regular.
-- **WTI crude** is the monthly average spot price of the U.S. benchmark crude.
-- **Consumer prices** come from the BLS Consumer Price Index (seasonally
-  adjusted), used here to convert dollar sales into real quantities.
+All data series are retrieved through FRED, although each originates from a federal statistical agency:
 
-Nominal sales alone would be misleading. If grocery prices rise 5% and grocery
-sales rise 5%, households bought the same amount of food. Deflating by CPI turns
-"dollars spent" into "stuff bought," which is the behavior SQ1 cares about.
+**Retail sales:** From the U.S. Census Bureau's Advance Monthly Retail Trade Survey, which samples retail businesses and is benchmarked against the broader Monthly Retail Trade Survey. Data are reported monthly in millions of dollars and are seasonally adjusted. The most recent figures are advance estimates and may be revised as additional survey data become available.
+
+**Gasoline prices:** From the EIA's weekly survey of retail gasoline stations, reported as the national average price per gallon of regular gasoline.
+
+**WTI crude oil:** The monthly average spot price of West Texas Intermediate (WTI), the U.S. benchmark for crude oil.
+
+**Consumer prices:** From the BLS Consumer Price Index (CPI), seasonally adjusted, which is used to adjust dollar sales for inflation. The gasoline CPI also provides an independent comparison with the EIA's reported pump prices.
+
+#### Adjusting for Inflation
+
+Looking at sales in dollars alone can be misleading because inflation causes prices to rise over time. Inflation means that goods and services become more expensive, so consumers may spend more money without actually purchasing more. For example, if grocery prices increase by 5% and grocery sales also increase by 5%, households may be buying roughly the same amount of food as before. By adjusting sales for inflation, we can separate increases in spending caused by higher prices from increases in the actual quantity of goods purchased. This is important because SQ1 focuses on changes in consumer purchasing behavior, not simply how much money households spend.
 
 ```{r}
 #| label: series-list
@@ -170,7 +190,9 @@ sq1_series <- tribble(
   "RSGASS",         "Retail sales: gasoline stations ($M)",   "Spending",
   "RSGMS",          "Retail sales: general merchandise ($M)", "Spending",
   "CUSR0000SAF11",  "CPI: food at home (SA)",                 "Prices",
-  "CPIAUCSL",       "CPI: all items (SA)",                    "Prices"
+  "CPIAUCSL",       "CPI: all items (SA)",                    "Prices",
+  # Independent cross-check on EIA pump prices (BLS collects these separately)
+  "CUSR0000SETB01", "CPI: gasoline, all types (SA)",          "Prices"
 )
 
 raw <- map(sq1_series$series_id, get_fred_series) |>
@@ -180,9 +202,6 @@ raw <- map(sq1_series$series_id, get_fred_series) |>
 
 ## Data Pipeline at a Glance
 
-Before the details, here is every cleaning and preparation step in order, from
-raw download to analysis-ready data. Each step is implemented in the code
-chunks of the sections that follow.
 
 ```{r}
 #| label: pipeline-table
@@ -198,6 +217,7 @@ pipeline_steps <- tribble(
   "Transform",    "Build non-gas retail",             "Total retail sales minus gasoline station sales",                                                                "Stops pump prices from inflating \"retail\" mechanically",
   "Transform",    "Adjust for inflation",             "Grocery deflated by food-at-home CPI; non-gas retail by headline CPI",                                           "Measures quantity bought, not dollars spent",
   "Transform",    "Year-over-year changes",           "Percent change versus the same month a year earlier",                                                            "Removes seasonality; feeds the regression",
+  "Check",        "Cross-check gas prices",           "EIA pump prices compared with the independent BLS gasoline CPI",                                                 "Confirms the series that dates the episodes",
   "Check",        "Coverage and quality table",       "First/last month, months observed, missing and repeated values per series",                                      "Catches gaps and duplicated months",
   "Check",        "Data-driven episode definitions",  "Peak = highest gas month in the year; baseline = cheapest month in the 6 months before",                          "Avoids picking dates by eye",
   "Known issue",  "Preliminary recent months",        "Latest retail figures are Census advance estimates, revised later",                                              "Newest results could still move"
@@ -222,20 +242,12 @@ pipeline_steps |>
 
 ## Data Preparation
 
-Gasoline prices are weekly, everything else is monthly, so weekly prices are
-averaged to months before joining.
-
-BLS did not publish CPI for October 2025 because of the federal government
-shutdown. Without CPI, real (inflation-adjusted) spending can't be computed for
-that month, so the gap is filled by linear interpolation between September and
-November 2025. CPI moves slowly month to month, so this introduces very little
-error. Only interior gaps are filled: months after the latest CPI release stay
-missing rather than being extrapolated.
+Gasoline prices are weekly, everything else is monthly, so weekly prices are averaged to months before joining. BLS did not publish CPI for October 2025 because of the federal government shutdown. Without CPI, real (inflation-adjusted) spending can't be computed for that month, so the gap is filled by linear interpolation between September and November 2025. CPI moves slowly month to month, so this introduces very little error.
 
 ```{r}
 #| label: monthly
 
-#' Linearly interpolate interior gaps in a monthly series (no extrapolation).
+#Linearly interpolate interior gaps in a monthly series
 interp_monthly <- function(x, month) {
   approx(as.numeric(month), x, xout = as.numeric(month), rule = 1)$y
 }
@@ -254,19 +266,17 @@ sq1 <- monthly_long |>
   pivot_wider(names_from = series_id, values_from = value) |>
   arrange(month) |>
   mutate(
-    # Flag months where CPI was filled in, then fill interior gaps
     cpi_interpolated = is.na(CPIAUCSL) & month < max(month[!is.na(CPIAUCSL)]),
     across(c(CPIAUCSL, CUSR0000SAF11), ~ interp_monthly(.x, month))
   ) |>
   mutate(
-    # Retail spending excluding gas stations, so higher pump prices
-    # don't mechanically inflate "retail"
+    # Retail spending excluding gas stations
     nongas_retail      = RSXFS - RSGASS,
     gas_share_retail   = RSGASS / RSXFS,
-    # Real (inflation-adjusted) spending, index base = CPI units
+    # Real (inflation-adjusted) spending
     real_grocery       = RSGCS / CUSR0000SAF11 * 100,
     real_nongas_retail = nongas_retail / CPIAUCSL * 100,
-    # Year-over-year % changes (strip out seasonality)
+    # Year-over-year % changes
     across(
       c(GASREGW, MCOILWTICO, real_grocery, real_nongas_retail, RSGMS),
       ~ .x / lag(.x, 12) - 1,
@@ -277,10 +287,22 @@ sq1 <- monthly_long |>
 
 ## Data Quality Checks
 
+I assess quality in three ways: 
+
+**1.recording quality:** Are values missing, duplicated, or implausible?)
+
+**2.cross-source consistency:** Does an independentagency tell the same story?
+
+**3.sampling quality:** Are the most recent figures stable, or still subject to revisions.
+
+::: {.panel-tabset}
+
+### Coverage and recording quality
+
 ```{r}
 #| label: quality
 
-monthly_long |>
+quality_summary <- monthly_long |>
   arrange(series_id, month) |>
   group_by(label) |>
   summarize(
@@ -289,7 +311,9 @@ monthly_long |>
     n_months    = n(),
     n_missing   = sum(is.na(value)),
     repeated    = sum(value == lag(value), na.rm = TRUE)  # flags issues like identical Aug/Sep values
-  ) |>
+  )
+
+quality_summary |>
   gt() |>
   cols_label(
     label = "Series", first_month = "First", last_month = "Last",
@@ -298,6 +322,53 @@ monthly_long |>
   fmt_date(c(first_month, last_month), date_style = "yMMM") |>
   tab_header(title = "SQ1 data coverage")
 ```
+
+Each data series should contain one observation per month, without repeated values. The only missing observations are in the CPI series for October 2025. The two CPI series used to adjust spending for inflation were filled in during the previous section, while gasoline CPI is used only as a cross-check. The most recent months are also missing because the data have not yet been released.
+
+The repeated-values column checks for a potential data issue: identical values appearing in consecutive months. Our team found this issue in another sales series used for a different research question, where August and September 2025 had identical values, suggesting that a placeholder value may have been carried forward. Across the SQ1 data series, this check identifies `r sum(quality_summary$repeated)` consecutive repeated value(s).
+
+### Cross-check: EIA vs. BLS gasoline prices
+
+The gasoline price series drives this analysis, including how the oil shock episodes are dated. To check its reliability, I compare it with the BLS gasoline CPI, an independent measure from a different federal agency. If both show similar timing and patterns in price changes, this provides confidence in the EIA data.
+
+```{r}
+#| label: gas-crosscheck
+#| fig-width: 9
+#| fig-height: 4.5
+
+gas_check <- sq1 |>
+  transmute(
+    month,
+    `EIA retail gasoline price` = GASREGW / lag(GASREGW, 12) - 1,
+    `BLS CPI: gasoline`         = CUSR0000SETB01 / lag(CUSR0000SETB01, 12) - 1
+  ) |>
+  drop_na()
+
+gas_cor <- cor(gas_check$`EIA retail gasoline price`, gas_check$`BLS CPI: gasoline`)
+
+gas_check |>
+  pivot_longer(-month, names_to = "source", values_to = "yoy") |>
+  ggplot(aes(month, yoy, color = source)) +
+  geom_hline(yintercept = 0, color = "grey60") +
+  geom_line(linewidth = 1) +
+  scale_y_continuous(labels = label_percent()) +
+  scale_color_manual(values = c("#D1495B", "#2E4057")) +
+  labs(
+    title    = "Gas Price Inflation by Source",
+    subtitle = paste0("Year-over-year change; correlation = ", round(gas_cor, 3)),
+    x = NULL, y = "Change vs. same month a year earlier", color = NULL,
+    caption  = "Source: FRED (EIA weekly retail gasoline; BLS CPI gasoline, all types)"
+  ) +
+  theme(legend.position = "top")
+```
+
+The two series move almost in lockstep (correlation of `r round(gas_cor, 3)`in year-over-year terms). Small gaps are expected, since EIA surveys regular grade only while the CPI covers all grades, but the timing and scale of the spikes match. That gives confidence that the episodes defined below reflect real price shocks rather than quirks of one survey.
+
+### Revisions and sampling
+
+Census retail sales come from a sample of firms. The newest months are estimates, revised as more responses arrive. Two choices limit the effect of revisions: year-over-year changes and indexed comparisons draw on many months, so one revised month moves results only slightly, and the episode comparison stops three months after each peak, before the newest advance figures. The latest 2026 months should still be read as provisional.
+
+:::
 
 ## First Look
 
@@ -323,7 +394,7 @@ sq1 |>
   geom_hline(yintercept = 100, linetype = "dashed", color = "grey60") +
   geom_line(linewidth = 1) +
   labs(
-    title    = "Gas prices vs. real retail and grocery spending",
+    title    = "Gas Prices vs. Real Retail and Grocery Spending",
     subtitle = "Indexed to January 2025 = 100",
     x = NULL, y = "Index", color = NULL,
     caption  = "Source: FRED (EIA, U.S. Census Bureau, BLS)"
@@ -331,11 +402,52 @@ sq1 |>
   theme(legend.position = "top")
 ```
 
-The first look already hints at the answer. Gas prices swing widely, with a
-modest bump in 2023 to 2024 and a sharp spike in spring 2026, while both real
-spending lines stay within a few percent of their January 2025 level throughout.
-Visually, there is no obvious mirror image where spending dips whenever gas
-spikes. The rest of the report tests whether that impression holds up.
+The initial comparison offers an early indication of the results. Gasoline prices fluctuate considerably, with a modest increase from 2023 to 2024 followed by a sharp spike in spring 2026. In contrast, both inflation-adjusted spending series remain within a few percentage points of their January 2025 levels throughout the period.
+
+Visually, there is no clear pattern of retail or grocery spending declining whenever gasoline prices rise. The rest of the analysis examines whether this initial observation holds up in the statistical results.
+
+The interactive chart below covers the full sample beginning in 2021. Hover over any line to see its exact index value, click a legend entry to show or hide a series, or drag across a time period to zoom in.
+
+```{r}
+#| label: interactive-explorer
+#| fig-width: 9
+#| fig-height: 5
+
+explorer_data <- sq1 |>
+  select(month, GASREGW, MCOILWTICO, real_grocery, real_nongas_retail) |>
+  pivot_longer(-month, names_to = "series") |>
+  drop_na(value) |>
+  group_by(series) |>
+  mutate(index = value / value[month == as_date("2021-01-01")] * 100) |>
+  ungroup() |>
+  mutate(series = recode(
+    series,
+    GASREGW            = "Gas price",
+    MCOILWTICO         = "WTI crude oil",
+    real_grocery       = "Real grocery sales",
+    real_nongas_retail = "Real non-gas retail sales"
+  ))
+
+p_explorer <- ggplot(
+  explorer_data,
+  aes(month, index, color = series, group = series,
+      text = paste0(series, "<br>", format(month, "%b %Y"),
+                    "<br>Index: ", round(index, 1)))
+) +
+  geom_hline(yintercept = 100, linetype = "dashed", color = "grey60") +
+  geom_line(linewidth = 0.8) +
+  scale_color_manual(values = c(
+    "Gas price" = "#D1495B", "WTI crude oil" = "#EDAE49",
+    "Real grocery sales" = "#00798C", "Real non-gas retail sales" = "#2E4057"
+  )) +
+  labs(x = NULL, y = "Index (Jan 2021 = 100)", color = NULL,
+       title = "Energy Prices vs. Real Spending, 2021 to 2026")
+
+ggplotly(p_explorer, tooltip = "text") |>
+  layout(legend = list(orientation = "h", y = -0.15))
+```
+
+Over the longer period, crude oil and gasoline prices fluctuate much more than either inflation-adjusted spending series, which remain within a relatively narrow range around their starting levels. Even during the 2022 price surge, when crude oil prices roughly doubled from their early 2021 levels, real retail and grocery spending did not experience a comparable decline.
 
 ```{r}
 #| label: interp-check
@@ -352,24 +464,10 @@ sq1 |>
              subtitle = "Not published due to the October 2025 government shutdown")
 ```
 
-## Two Oil Shocks: 2022 vs. 2026
-
-The 2022 spike, driven by Russia's invasion of Ukraine, is a natural benchmark
-for 2026. Lining the two episodes up on a common clock shows whether consumers
-reacted differently this time.
-
-**Defining each episode.** Rather than picking dates by eye, each episode is
-defined from the data: the *peak* is the month with the highest gas price in
-that calendar year, and the *baseline* is the lowest-priced month in the six
-months before the peak (the "calm before the shock"). Every series is then
-indexed to its baseline month = 100, and time is measured in months since
-baseline.
 
 ```{r}
 #| label: episodes
 
-#' Locate an oil-shock episode in a given year.
-#'
 #' @param data     monthly data with columns month and GASREGW
 #' @param yr       calendar year containing the spike
 #' @param lookback months before the peak to search for the baseline
@@ -420,7 +518,7 @@ episodes |>
   fmt_date(c(baseline, peak), date_style = "yMMM") |>
   cols_label(episode = "Episode", baseline = "Baseline month",
              peak = "Peak month", months_to_peak = "Months to peak") |>
-  tab_header(title = "Oil-shock episodes identified from gas prices")
+  tab_header(title = "Oil-Shock Episodes Identified from Gas Prices")
 ```
 
 ```{r}
@@ -437,7 +535,7 @@ ggplot(event_data, aes(event_month, index, color = episode)) +
   scale_color_manual(values = c("2022 spike" = "#8C8C8C", "2026 spike" = "#D1495B")) +
   scale_x_continuous(breaks = seq(-3, 9, 3)) +
   labs(
-    title    = "Same shock, same response? Spending around the 2022 and 2026 gas spikes",
+    title    = "Spending Around the 2022 and 2026 Gas Spikes",
     subtitle = "Each series indexed to its pre-shock baseline month = 100",
     x = "Months since baseline", y = "Index (baseline = 100)", color = NULL,
     caption  = "Source: FRED (EIA, U.S. Census Bureau, BLS). Real sales deflated by CPI."
@@ -462,14 +560,13 @@ episode_summary |>
   sub_missing(missing_text = "not yet available") |>
   cols_label(measure = "", at_peak = "At gas peak",
              post3 = "3 months after peak") |>
-  tab_header(title = "Change from pre-shock baseline")
+  tab_header(title = "Change from Pre-Shock Baseline")
 ```
 
 ```{r}
 #| label: inline-helpers
 #| echo: false
 
-# Small helpers so the narrative below pulls numbers straight from the analysis
 pct_signed <- scales::label_percent(accuracy = 0.1, style_positive = "plus")
 pct        <- scales::label_percent(accuracy = 0.1)
 
@@ -479,7 +576,6 @@ ep_val <- function(ep, meas, col) {
     pull({{ col }})
 }
 
-# Food-at-home inflation (YoY) at each episode's gas peak
 food_infl_at_peak <- sq1 |>
   mutate(food_yoy = CUSR0000SAF11 / lag(CUSR0000SAF11, 12) - 1) |>
   inner_join(episodes, by = c("month" = "peak")) |>
@@ -490,41 +586,77 @@ food_infl <- function(ep) {
 }
 ```
 
-Three patterns stand out. First, **the 2026 shock was the larger of the two**:
-gas prices peaked `r pct_signed(ep_val("2026 spike", "Gas price", at_peak))`
-above their pre-shock baseline, compared with
-`r pct_signed(ep_val("2022 spike", "Gas price", at_peak))` in 2022. Second,
-**despite the bigger shock, grocery spending held up better**. Three months
-after the peak, real grocery sales were
-`r pct_signed(ep_val("2026 spike", "Real grocery sales", post3))` from baseline
-in 2026, versus `r pct_signed(ep_val("2022 spike", "Real grocery sales", post3))`
-in 2022. Third, **real non-gas retail barely moved in either episode**
-(`r pct_signed(ep_val("2022 spike", "Real non-gas retail sales", post3))` in
-2022 and `r pct_signed(ep_val("2026 spike", "Real non-gas retail sales", post3))`
-in 2026, three months after the peak).
+Three main patterns emerge from the comparison.
 
-The 2022 grocery decline needs a careful reading. Food-at-home prices were
-rising `r pct(food_infl("2022 spike"))` year over year at the 2022 gas peak,
-compared with `r pct(food_infl("2026 spike"))` at the 2026 peak. Real grocery
-sales fall whenever grocery prices outpace dollar spending, whether or not gas
-is involved. The episode view can't separate the two forces, which motivates
-the regression below.
+First, the 2026 oil shock was larger than the 2022 episode. Gas prices peaked `r pct_signed(ep_val("2026 spike", "Gas price", at_peak))` above the pre-shock baseline in 2026, compared with `r pct_signed(ep_val("2022 spike", "Gas price", at_peak))` in 2022.
+
+Second, grocery spending performed better in 2026 despite the larger price increase. Three months after the peak, real grocery sales were `r pct_signed(ep_val("2026 spike", "Real grocery sales", post3))` from baseline in 2026, compared with `r pct_signed(ep_val("2022 spike", "Real grocery sales", post3))` in 2022.
+
+Third, real non-gas retail spending changed very little in either episode. Three months after the peak, it was `r pct_signed(ep_val("2022 spike", "Real non-gas retail sales", post3))` in 2022 and `r pct_signed(ep_val("2026 spike", "Real non-gas retail sales", post3))` in 2026.
+
+The 2022 grocery decline also needs to be considered alongside food inflation. At the peak of the gas price increase, food-at-home prices were rising `r pct(food_infl("2022 spike"))` year over year in 2022, compared with `r pct(food_infl("2026 spike"))` in 2026. Real grocery sales can decline when grocery prices rise faster than consumer spending, regardless of gasoline prices. The episode comparison cannot separate these effects, which is why I use a regression analysis to examine the relationship more closely.
+
+## Where Did the Gas Money Come From?
+
+If households maintained their real spending at stores while gasoline prices increased, it raises the question of how they adjusted their budgets. One way to explore this is to look at gasoline's share of total retail sales. Since gas stations are included in retail sales, this measure shows how much of each retail dollar went toward gasoline.
+
+
+```{r}
+#| label: gas-share
+#| fig-width: 9
+#| fig-height: 4.5
+
+gas_share_at <- function(m) sq1$gas_share_retail[sq1$month == m]
+
+share_points <- episodes |>
+  mutate(
+    share_base = map_dbl(baseline, gas_share_at),
+    share_peak = map_dbl(peak, gas_share_at)
+  )
+
+sq1 |>
+  filter(!is.na(gas_share_retail)) |>
+  ggplot(aes(month, gas_share_retail)) +
+  geom_rect(
+    data = episodes,
+    aes(xmin = baseline, xmax = peak, ymin = -Inf, ymax = Inf),
+    inherit.aes = FALSE, fill = "#D1495B", alpha = 0.12
+  ) +
+  geom_line(linewidth = 1, color = "#2E4057") +
+  geom_point(
+    data = share_points,
+    aes(x = peak, y = share_peak), inherit.aes = FALSE,
+    color = "#D1495B", size = 3
+  ) +
+  scale_y_continuous(labels = label_percent(accuracy = 0.1)) +
+  labs(
+    title    = "Gas stations' Share of Total Retail Sales",
+    subtitle = "Shaded: baseline to peak of each oil-shock episode; dots mark the gas price peak",
+    x = NULL, y = "Share of Retail Sales",
+    caption  = "Source: FRED (U.S. Census Bureau). Nominal sales."
+  )
+```
+
+```{r}
+#| label: share-helpers
+#| echo: false
+
+share_val <- function(ep, col) {
+  share_points |> filter(episode == ep) |> pull({{ col }})
+}
+```
+
+The share of retail spending going toward gasoline increased in both episodes. In 2022, it rose from `r pct(share_val("2022 spike", share_base))` to `r pct(share_val("2022 spike", share_peak))`, while in 2026 it increased from `r pct(share_val("2026 spike", share_base))` to `r pct(share_val("2026 spike", share_peak))`. However, as the earlier comparison showed, real non-gas retail spending did not decline. Instead, households spent more on gasoline without significantly reducing their purchases at other stores.
+
+This suggests that households may have adjusted their budgets in other ways, such as using savings, increasing credit card borrowing, or reducing spending outside retail, including dining and travel. These are the channels my teammates examine through credit card balances, restaurant spending, driving, and public transit use. This makes the comparison an important connection between SQ1 and the rest of the project.
 
 ## How Sensitive Is Spending to Gas Prices?
 
-The episode comparison is descriptive. To put a number (and an uncertainty
-range) on the relationship, I regress the year-over-year change in real spending
-on the year-over-year change in gas prices, using every month from 2022 onward.
+The episode comparison provides a descriptive overview. To measure the relationship more directly, I use a regression that examines the year-over-year growth in real spending against year-over-year gas price growth, using monthly data from 2022 onward.
 
-The slope reads as: *for every 1 percentage point faster gas price growth, real
-spending growth changes by β percentage points.* A negative β means higher gas
-prices crowd out other spending.
+The regression coefficient (β) measures how much real spending growth changes when gas price growth increases by one percentage point. A negative coefficient would suggest that higher gas prices reduce spending in other categories.
 
-**Controlling for inflation.** Food inflation can differ a lot from one episode
-to the next, so a raw comparison could mistake grocery price pressure for a gas
-effect.
-The grocery model controls for food-at-home CPI inflation, and the retail model
-controls for headline CPI inflation.
+**Controlling for inflation:** Food inflation varies across time periods, so comparing spending without adjusting for inflation could confuse rising food costs with the effect of gasoline prices. To account for this, the grocery model controls for food-at-home CPI inflation, while the retail model controls for headline CPI inflation.
 
 ```{r}
 #| label: regression-data
@@ -546,7 +678,6 @@ models <- tibble(
   )
 )
 
-#' Fit every model in `models` and return the gas-price slope for each.
 fit_gas_slopes <- function(d) {
   models |>
     mutate(gas_slope = map_dbl(formula, \(f) coef(lm(f, data = d))[["GASREGW_yoy"]])) |>
@@ -556,12 +687,9 @@ fit_gas_slopes <- function(d) {
 point_estimates <- fit_gas_slopes(reg_data)
 ```
 
-**Why a block bootstrap?** Standard regression confidence intervals assume each
-month is independent, but economic data are autocorrelated: this month looks a
-lot like last month. Resampling individual months would break that structure
-and make the estimates look more precise than they really are. A *moving block
-bootstrap* instead resamples consecutive 6-month blocks, keeping short-run
-dynamics intact. I draw 2,000 bootstrap samples and refit both models on each.
+**Block Bootstrap Method:** Standard regression confidence intervals assume that each month is independent. However, economic data often show autocorrelation, meaning spending and prices in one month are related to the previous month. Resampling individual months would ignore this pattern and could underestimate uncertainty.
+
+To account for this, I use a moving block bootstrap that resamples consecutive six-month periods, preserving short-term patterns in the data. I generate 2,000 bootstrap samples and refit both regression models to estimate uncertainty around the results.
 
 ```{r}
 #| label: block-bootstrap
@@ -615,7 +743,7 @@ boot_summary |>
     effect_50 = "Implied effect of a 50% gas rise"
   ) |>
   tab_header(
-    title    = "Sensitivity of real spending growth to gas price growth",
+    title    = "Sensitivity of Real Spending Growth to Gas Price Growth",
     subtitle = "Monthly YoY changes, 2022 onward; 2,000 moving-block bootstrap draws"
   ) |>
   tab_footnote("Grocery model controls for food-at-home CPI inflation; retail model controls for headline CPI inflation.")
@@ -633,9 +761,9 @@ ggplot(boot_slopes, aes(gas_slope)) +
              linewidth = 1, color = "black") +
   facet_wrap(~ outcome, scales = "free") +
   labs(
-    title    = "How certain is the gas-price effect?",
-    subtitle = "Distribution of 2,000 block-bootstrap slope estimates (black line = full-sample estimate)",
-    x = "Gas slope (β)", y = "Bootstrap draws",
+    title    = "How certain is the Gas-Price Effect?",
+    subtitle = "Distribution of 2,000 Block-Bootstrap Slope Estimates (black line = full-sample estimate)",
+    x = "Gas slope (β)", y = "Bootstrap Draws",
     caption  = "Source: FRED (EIA, U.S. Census Bureau, BLS)"
   ) +
   theme(strip.text = element_text(face = "bold"))
@@ -651,99 +779,46 @@ bs <- function(out, col) {
 num3 <- function(x) sprintf("%.3f", x)
 ```
 
-**Reading the results.** For grocery, the gas slope is
-`r num3(bs("Real grocery sales", gas_slope))`, with a 95% interval of
-[`r num3(bs("Real grocery sales", ci_low))`,
-`r num3(bs("Real grocery sales", ci_high))`]. For non-gas retail, it is
-`r num3(bs("Real non-gas retail sales", gas_slope))`
-[`r num3(bs("Real non-gas retail sales", ci_low))`,
-`r num3(bs("Real non-gas retail sales", ci_high))`]. Both intervals include
-zero. In plain terms: once inflation is accounted for, months with faster gas
-price growth did not have measurably weaker real retail or grocery spending.
-Taken at face value, a 50% rise in gas prices implies a change of
-`r pct_signed(bs("Real grocery sales", effect_50))` in real grocery growth and
-`r pct_signed(bs("Real non-gas retail sales", effect_50))` in real non-gas
-retail growth, and the uncertainty is wide enough that "no effect" remains
-entirely plausible.
-
-If anything, the estimates lean slightly *positive*, especially for retail,
-where `r pct(1 - bs("Real non-gas retail sales", share_neg))` of bootstrap
-draws fall above zero. I don't read that as gas prices boosting spending. A
-more plausible story is a shared driver: when the economy runs hot, demand for
-gasoline and demand for goods rise together, pushing gas prices and retail
-sales in the same direction. This model controls for inflation but not for the
-business cycle, so it can't rule out that confounding.
+For grocery, the gas slope is `r num3(bs("Real grocery sales", gas_slope))`, with a 95% interval of [`r num3(bs("Real grocery sales", ci_low))`, `r num3(bs("Real grocery sales", ci_high))`]. For non-gas retail, it is `r num3(bs("Real non-gas retail sales", gas_slope))` [`r num3(bs("Real non-gas retail sales", ci_low))`, `r num3(bs("Real non-gas retail sales", ci_high))`]. Both intervals include zero. In plain terms: once inflation is accounted for, months with faster gas price growth did not have measurably weaker real retail or grocery spending. Taken at face value, a 50% rise in gas prices implies a change of `r pct_signed(bs("Real grocery sales", effect_50))` in real grocery growth and `r pct_signed(bs("Real non-gas retail sales", effect_50))` in real non-gas retail growth, and the uncertainty is wide enough that "no effect" remains entirely plausible. If anything, the estimates lean slightly positive, especially for retail, where `r pct(1 - bs("Real non-gas retail sales", share_neg))` of bootstrap draws fall above zero. I don't read that as gas prices boosting spending. A more plausible story is a shared driver: when the economy runs hot, demand for gasoline and demand for goods rise together, pushing gas prices and retail sales in the same direction. This model controls for inflation but not for the business cycle, so it can't rule out that confounding.
 
 ## Limitations
 
-Several features of the data and design limit how far these results can be
-pushed:
+**National averages can hide differences across households:** Research finding clear spending reductions, such as Gelman et al. (2023) and Aglar (2026), uses household-level or state-level data. National spending may remain stable even if lower-income households cut back while higher-income households are less affected. My findings reflect overall consumer spending, not differences between income groups.
 
-- **National totals hide who is cutting back.** The studies that find clear
-  spending cuts, such as Gelman et al. (2023) and Aglar (2026), work with
-  household-level or state-level data. A national total can stay flat even if
-  lower-income households cut grocery trips while higher-income households
-  barely notice the pump. My null result is about the *average* consumer, not
-  every consumer.
-- **Correlation, not causation.** Gas prices are not randomly assigned. They
-  rise when global demand is strong, which is also when U.S. spending tends to
-  be strong. Without a business-cycle control or a natural experiment, the
-  slope mixes the true crowd-out effect with that shared upswing.
-- **A short, still-unfolding sample.** The regression rests on roughly
-  `r nrow(reg_data)` monthly observations, and the 2026 aftermath is only
-  partly observed. Recent retail figures are advance estimates that will be
-  revised, so the latest months could still move.
-- **Measurement choices.** October 2025 CPI is interpolated, not observed.
-  Non-gas retail is deflated by headline CPI, which includes energy prices
-  and slightly overstates the price growth of non-energy goods. The episode
-  rule (lowest gas price in the six months before the peak) is a reasonable
-  convention, but a different window would shift the baselines somewhat.
+**Correlation does not establish causation:** Gas prices often rise during periods of strong global demand, which can also increase U.S. consumer spending. Without controlling for broader economic conditions, the regression may capture both the effect of gas prices and changes in the overall economy.
+
+**Limited sample period:** The regression uses `r nrow(reg_data)` monthly observations. Since the effects of the 2026 oil shock are still unfolding, the sample is limited and recent data may be revised.
+
+**Data and measurement limitations:** October 2025 CPI is interpolated. Headline CPI, used to adjust non-gas retail spending, includes energy prices and may slightly overstate goods inflation. Results may also vary depending on the time period selected for comparison.
 
 ## Conclusion: What SQ1 Means for the Overarching Question
 
-The 2026 oil shock was large: gas prices rose more than in 2022, the most
-recent comparable episode. Yet at the national level, I find **no measurable
-crowd-out of real retail or grocery spending**. Grocery spending dipped briefly
-and recovered, non-gas retail barely moved, and once inflation is controlled
-for, the relationship between gas price growth and real spending growth is
-statistically indistinguishable from zero. The steep grocery decline in 2022
-looks more like a food inflation story than a gas story.
+Although the 2026 oil shock was larger than the 2022 spike, we find no measurable reduction in inflation-adjusted retail or grocery spending at the national level. Grocery spending declined briefly before recovering, while non-gas retail spending remained relatively stable. After controlling for inflation, the relationship between gas price growth and real spending growth was not statistically significant. The sharp decline in grocery spending in 2022 appears to be more closely related to food inflation than gasoline prices.
 
-For the team's overarching question, this result is useful precisely because
-it rules out the most obvious channel. If households paid substantially more
-for gas without buying less at stores, the money had to come from somewhere,
-and the other specific questions test where: cutting back on dining out (SQ2),
-financing the gap with credit cards (SQ3), or adjusting how much they drive and
-whether they switch to transit (SQ4 and SQ5). SQ1 establishes the baseline: in
-2026, the average American consumer absorbed the pump shock without visibly
-pulling back on everyday retail and grocery purchases.
+These findings are important because they suggest that households did not significantly reduce their store purchases despite higher gasoline costs. This raises the question of where households adjusted their budgets instead. My teammates examine other potential responses, including changes in driving (SQ2), credit card borrowing (SQ3), restaurant spending (SQ4), and public transit use (SQ5).
 
 ## Future Work
 
-With more time, I would extend this analysis in four directions:
-
-1. **Go below the national level.** State retail sales or card-spending data
-   broken out by income would show whether the flat national total masks real
-   cutbacks among lower-income households, which is where prior research finds
-   the strongest effects.
-2. **Control for the business cycle.** Adding unemployment or real income
-   growth to the regression would help separate true crowd-out from the shared
-   upswing that pushes gas prices and spending up together.
-3. **Use a longer history.** Including the 2008, 2011, and 2014 oil episodes
-   would show whether consumers have become less sensitive to gas prices over
-   time, directly testing the "evolving link" described by the Kansas City Fed.
-4. **Revisit the 2026 aftermath.** Once revised retail figures cover a full
-   year after the peak, the episode comparison can be completed rather than
-   cut off partway through.
+1. **Income and State Demographics:** Income or showing more state-level spending data would show whether the flat national total masks cutbacks among lower-income households, where prior research finds the strongest effects.
+2. **Control for the Business Cycle:** Adding unemployment or real income growth would help separate crowd-out from a shared economic upswing.
+3. **Longer Timeline:** Adding the 2008, 2011, and 2014 oil shocks would test whether consumers have become less sensitive over time, the "evolving link" described by the Kansas City Fed.
 
 ## References
 
-- Aglar (2026). *Gasoline price shocks and consumer spending: Evidence from
-  household purchases.* Working paper.
-- Federal Reserve Bank of Kansas City (2021). *The Evolving Link between Oil
-  Prices and U.S. Consumer Spending.*
-- Gelman, M., et al. (2023). The response of consumer spending to changes in
-  gasoline prices. *American Economic Journal: Macroeconomics.*
+- Aglar (2026). Gasoline price shocks and consumer spending: Evidence from household purchases. Working paper.
+- Federal Reserve Bank of Kansas City (2021). The Evolving Link between Oil rices and U.S. Consumer Spending.
+- Gelman, M., et al. (2023). The response of consumer spending to changes in gasoline prices. *American Economic Journal: Macroeconomics.
 - Federal Reserve Bank of St. Louis. FRED, Federal Reserve Economic Data.
-  Series: MCOILWTICO, GASREGW, RSGCS, RSXFS, RSGASS, RSGMS, CUSR0000SAF11,
-  CPIAUCSL.
+  Series: MCOILWTICO, GASREGW, RSGCS, RSXFS, RSGASS, RSGMS, CUSR0000SAF11, CPIAUCSL, CUSR0000SETB01.
+  
+::: {.callout-note title="AI Usage Statement" collapse="true"}
+I used Claude mostly to help write and debug R code, structure the analysis, draft and edit portions of code chunks, and brainstorm ideas for conclusions and formatting  I reviewed, ran, and verified all code and results, and the analytically choices, interpretation, and final wording are my own.
+::: 
+  
+  
+  
+  
+  
+  
+  
+
