@@ -56,7 +56,7 @@ main.content {
 - The 2026 gasoline price shock was larger than the 2022 spike, but real grocery spending declined less and recovered faster.
 - Real non-gas retail spending remained relatively stable during both episodes.
 - After adjusting for inflation, the regression analysis, using a moving block bootstrap to estimate uncertainty, found no statistically significant relationship between gas price growth and real retail or grocery spending growth.
-- At the national level, consumers maintained their store purchases despite higher gasoline costs. However, these overall trends may hide spending cutbacks among lower-income households.
+- At the national level, consumers maintained their store purchases despite higher gasoline costs. However, these overall trends may hide spending cutbacks among lower-income households. 
 
 
 **Note on Real Spending:** Throughout this analysis, "real" spending refers to consumer spending adjusted for inflation. This allows us to measure changes in the amount of goods consumers purchase rather than changes caused simply by higher prices. For example, if grocery spending increases by 5% but grocery prices also increase by 5%, real grocery spending remains roughly unchanged.
