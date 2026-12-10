@@ -84,6 +84,8 @@ To explore this relationship, I take three approaches:
 
 ## Setup
 
+To match the rest of the team, the analysis window begins in **January 2022**. Data are pulled from January 2021 for two technical reasons: year-over-year changes for January 2022 need values from twelve months earlier, and the 2022 spike's pre-shock baseline falls in December 2021.
+
 The first code chunk installs any missing packages. All data are retrieved from the FRED API at render time and cached in `data/sq1/` to avoid unnecessary downloads. The API key ([FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html)) is read from the `FRED_API_KEY` environment variable and is never stored in the code. If no API key is available, the script uses FRED's public CSV download as a fallback, allowing it to run on any machine.
 
 ```{r}
@@ -97,7 +99,8 @@ invisible(lapply(required_pkgs, library, character.only = TRUE))
 theme_set(theme_minimal(base_size = 12))
 
 DATA_DIR   <- file.path("data", "sq1")   # relative path, no setwd()
-START_DATE <- "2021-01-01"               # gives the 2022 spike a pre-shock baseline and YoY history
+START_DATE     <- "2021-01-01"  # data pull: 2021 is needed for YoY changes and the Dec 2021 pre-shock baseline
+ANALYSIS_START <- "2022-01-01"  # team-wide analysis window: charts and summaries start here
 dir.create(DATA_DIR, showWarnings = FALSE, recursive = TRUE)
 ```
 
@@ -208,7 +211,7 @@ raw <- map(sq1_series$series_id, get_fred_series) |>
 
 pipeline_steps <- tribble(
   ~stage,         ~step,                              ~what,                                                                                                            ~why,
-  "Acquire",      "Pull data from the FRED API",      "8 series from Jan 2021 onward; API key read from the environment, with a public CSV fallback",                   "Reproducible, live access to official data",
+  "Acquire",      "Pull data from the FRED API",      "9 series pulled from Jan 2021 so YoY changes can start in Jan 2022; API key read from the environment, with a public CSV fallback", "Reproducible, live access to official data",
   "Acquire",      "Cache downloads locally",          "Each series saved to data/sq1/, with the start date in the file name",                                           "Fast re-renders; a new date range forces a fresh download",
   "Clean",        "Convert missing-value codes",      "FRED's \".\" placeholders converted to NA",                                                                      "Keeps text from breaking numeric calculations",
   "Clean",        "Fill the October 2025 CPI gap",    "Linear interpolation between Sep and Nov 2025 (shutdown month), interior gaps only, and flagged",                 "Real spending needs CPI; CPI moves slowly, so the error is small",
@@ -303,6 +306,7 @@ I assess quality in three ways:
 #| label: quality
 
 quality_summary <- monthly_long |>
+  filter(month >= as_date(ANALYSIS_START)) |>
   arrange(series_id, month) |>
   group_by(label) |>
   summarize(
@@ -406,7 +410,7 @@ The initial comparison offers an early indication of the results. Gasoline price
 
 Visually, there is no clear pattern of retail or grocery spending declining whenever gasoline prices rise. The rest of the analysis examines whether this initial observation holds up in the statistical results.
 
-The interactive chart below covers the full sample beginning in 2021. Hover over any line to see its exact index value, click a legend entry to show or hide a series, or drag across a time period to zoom in.
+The interactive chart below covers the full analysis window beginning in January 2022. Hover over any line to see its exact index value, click a legend entry to show or hide a series, or drag across a time period to zoom in.
 
 ```{r}
 #| label: interactive-explorer
@@ -414,11 +418,12 @@ The interactive chart below covers the full sample beginning in 2021. Hover over
 #| fig-height: 5
 
 explorer_data <- sq1 |>
+  filter(month >= as_date(ANALYSIS_START)) |>
   select(month, GASREGW, MCOILWTICO, real_grocery, real_nongas_retail) |>
   pivot_longer(-month, names_to = "series") |>
   drop_na(value) |>
   group_by(series) |>
-  mutate(index = value / value[month == as_date("2021-01-01")] * 100) |>
+  mutate(index = value / value[month == as_date(ANALYSIS_START)] * 100) |>
   ungroup() |>
   mutate(series = recode(
     series,
@@ -440,14 +445,14 @@ p_explorer <- ggplot(
     "Gas price" = "#D1495B", "WTI crude oil" = "#EDAE49",
     "Real grocery sales" = "#00798C", "Real non-gas retail sales" = "#2E4057"
   )) +
-  labs(x = NULL, y = "Index (Jan 2021 = 100)", color = NULL,
-       title = "Energy Prices vs. Real Spending, 2021 to 2026")
+  labs(x = NULL, y = "Index (Jan 2022 = 100)", color = NULL,
+       title = "Energy Prices vs. Real Spending, 2022 to 2026")
 
 ggplotly(p_explorer, tooltip = "text") |>
   layout(legend = list(orientation = "h", y = -0.15))
 ```
 
-Over the longer period, crude oil and gasoline prices fluctuate much more than either inflation-adjusted spending series, which remain within a relatively narrow range around their starting levels. Even during the 2022 price surge, when crude oil prices roughly doubled from their early 2021 levels, real retail and grocery spending did not experience a comparable decline.
+Over the longer period, crude oil and gasoline prices fluctuate much more than either inflation-adjusted spending series, which remain within a relatively narrow range around their starting levels. Even during the sharp 2022 price surge, real retail and grocery spending did not experience a comparable decline.
 
 ```{r}
 #| label: interp-check
@@ -586,6 +591,8 @@ food_infl <- function(ep) {
 }
 ```
 
+The episodes are identified from the data: the 2022 spike runs from a December 2021 baseline to a June 2022 peak, and the 2026 spike from a January 2026 baseline to a May 2026 peak. The 2022 baseline is the one point where the analysis reaches back before January 2022; the three months before it are shown only to confirm that spending was stable going into the shock.
+
 Three main patterns emerge from the comparison.
 
 First, the 2026 oil shock was larger than the 2022 episode. Gas prices peaked `r pct_signed(ep_val("2026 spike", "Gas price", at_peak))` above the pre-shock baseline in 2026, compared with `r pct_signed(ep_val("2022 spike", "Gas price", at_peak))` in 2022.
@@ -615,7 +622,7 @@ share_points <- episodes |>
   )
 
 sq1 |>
-  filter(!is.na(gas_share_retail)) |>
+  filter(!is.na(gas_share_retail), month >= as_date(ANALYSIS_START)) |>
   ggplot(aes(month, gas_share_retail)) +
   geom_rect(
     data = episodes,
@@ -813,7 +820,6 @@ These findings are important because they suggest that households did not signif
   
 ::: {.callout-note title="AI Usage Statement" collapse="true"}
 I used Claude mostly to help write and debug R code, structure the analysis, draft and edit portions of code chunks, and brainstorm ideas for conclusions and formatting  I reviewed, ran, and verified all code and results, and the analytically choices, interpretation, and final wording are my own.
-::: 
   
   
   
