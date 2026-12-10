@@ -546,7 +546,12 @@ ggplot(event_data, aes(event_month, index, color = episode)) +
     caption  = "Source: FRED (EIA, U.S. Census Bureau, BLS). Real sales deflated by CPI."
   ) +
   theme(legend.position = "top", strip.text = element_text(face = "bold"))
+
+ggsave("images/sq1_retail_grocery.png", width = 10, height = 4.5, dpi = 300)
+
 ```
+
+
 
 ```{r}
 #| label: episode-table
@@ -822,7 +827,7 @@ These findings are important because they suggest that households did not signif
 I used Claude mostly to help write and debug R code, structure the analysis, draft and edit portions of code chunks, and brainstorm ideas for conclusions and formatting  I reviewed, ran, and verified all code and results, and the analytically choices, interpretation, and final wording are my own.
   
   
-  
+
   
   
   

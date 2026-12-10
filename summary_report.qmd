@@ -1,0 +1,111 @@
+---
+title: "Crude Awakening: How Did the 2026 Rise in Oil Prices Influence U.S. Consumer Spending and Transportation?"
+author: "Hannatu Shehu, Noshin Rahman, Nadya Thompson, Zhenyu Yuan, Deokkyun Han"
+format:
+  html:
+    toc: true
+    toc-location: left
+    fig-align: center
+---
+
+<!-- Target length: 1,800 to 2,200 words. Word budgets below are guides. -->
+
+## Introduction and Motivation
+
+<!-- ~250 words. Owner: TBD. Paste final text from the Google Doc here. -->
+
+*[Placeholder: why the 2026 oil shock matters, the overarching question, and why these five specific questions answer it.]*
+
+## Prior Work
+
+<!-- ~225 words. Owner: TBD. -->
+
+*[Placeholder]*
+
+## Data and Approach
+
+<!-- ~200 words. Owner: TBD. -->
+
+*[Placeholder: data sources, shared analytic choices, and project-wide limitations. All analyses cover January 2022 onward; SQ1 also uses December 2021 as the pre-shock reference month for the 2022 comparison.]*
+
+## Findings
+
+### Retail and Grocery Spending
+
+*Noshin Rahman*
+
+When gas takes a bigger bite of the household budget, something else has to give. We looked at two places that might show up: groceries, a necessity that is hard to cut, and non-gas retail, which is largely optional. Using monthly retail sales from FRED, adjusted for inflation, we set each series to its level the month before gas prices began climbing. We then compared the 2026 spike with 2022.
+
+The 2026 shock was larger, yet consumers pulled back less. Gas prices peaked 59.5% above their starting point in 2026, compared with 49.1% in 2022. Three months after the peak, real grocery sales sat just 0.7% below their starting level, versus 4.6% below in 2022. Non-gas retail rose 1.5%, while in 2022 it slipped 0.2%. A statistical test backs this up: month-to-month changes in gas prices showed no reliable link to grocery or retail spending, with both estimates statistically indistinguishable from zero.
+
+![Gas spiked harder in 2026, but grocery and retail spending held up better than in 2022.](images/sq1_retail_grocery.png){#fig-sq1 fig-alt="Three-panel line chart comparing gas prices, real grocery sales, and real non-gas retail sales around the 2022 and 2026 gas price spikes, each indexed to 100 at the pre-shock month."}
+
+Two caveats apply. Grocery prices in 2022 rose at their fastest pace in decades, so part of that year's decline likely reflects food inflation rather than gas. And the 2026 figures are early estimates that may be revised.
+
+[Read the full analysis →](https://ira235.github.io/STA9750-2026-FALL/individual_report.html)
+
+### Vehicle Miles Traveled
+
+<!-- ~180 words. Owner: Zhenyu Yuan. -->
+
+*[Placeholder]*
+
+### Consumer Credit
+
+<!-- ~180 words. Owner: Hannatu Shehu. -->
+
+*[Placeholder]*
+
+### Restaurant Sales
+
+<!-- ~180 words. Owner: Deokkyun Han. -->
+
+*[Placeholder]*
+
+### Public Transit Ridership
+
+<!-- ~180 words. Owner: Nadya Thompson. -->
+
+*[Placeholder]*
+
+[Read the full analysis →](https://nadyathompson.github.io/STA9750-2026-FALL/individual_report.html)
+
+## Bringing It Together
+
+<!-- ~375 words. Owners: Zhenyu Yuan and Deokkyun Han. -->
+
+*[Placeholder: integrated answer to the overarching question, combined figure or summary table, and comparison with prior work.]*
+
+## Limitations and Next Steps
+
+Each next step below addresses a limitation of our current analysis.
+
+**Regional and income differences.** Our results rely on national totals, which can hide real hardship. Car-dependent and lower-income households spend a larger share of their budgets on fuel, so they are the most likely to have cut back. Breaking results down by state, metro area, and income would show whether the national picture masks local strain.
+
+**A longer history of shocks.** Two episodes limit how far we can generalize. Adding the 2008 and 2011 price spikes would test whether consumers have become less sensitive to gas prices over time.
+
+**One combined model.** Each specific question was analyzed separately. A single model tracking how each extra dollar spent on gas splits across credit, dining, retail, driving, and transit would capture trade-offs our separate analyses cannot.
+
+**More time.** Spending effects can arrive with a lag, and our 2026 window covers only about nine months after the shock. Revisiting the analysis as more data arrive and early estimates are revised would show whether the resilience we observed holds.
+
+## Conclusion
+
+<!-- ~50 words. Owner: TBD. -->
+
+*[Placeholder]*
+
+## References
+
+- Edelstein, P., & Kilian, L. (2009). How sensitive are consumer expenditures to retail energy prices? *Journal of Monetary Economics*, 56(6), 766–779.
+- Federal Reserve Bank of Kansas City (2021). The Evolving Link between Oil Prices and U.S. Consumer Spending.
+- Gelman, M., et al. (2023). The response of consumer spending to changes in gasoline prices. *American Economic Journal: Macroeconomics*.
+- Federal Reserve Bank of St. Louis. FRED, Federal Reserve Economic Data.
+- *[Teammates: add your references here.]*
+
+## Individual Reports
+
+- Retail and Grocery (Noshin Rahman): <https://ira235.github.io/STA9750-2026-FALL/individual_report.html>
+- Vehicle Miles Traveled (Zhenyu Yuan): *[link]*
+- Consumer Credit (Hannatu Shehu): *[link]*
+- Restaurant Sales (Deokkyun Han): *[link]*
+- Public Transit (Nadya Thompson): <https://nadyathompson.github.io/STA9750-2026-FALL/individual_report.html>
