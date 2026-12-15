@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Noshin (Ira) Rahman">
 
-<title>Mini-Project Placeholder – STA 9750 Submission Material</title>
+<title>Mini-Project #04: Going for the Gold – STA 9750 Submission Material</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -45,7 +81,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27b9f889d6e109d015426ac4f274b7e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c9742badd1f2d364d699dc514acc6a1f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,7 +113,7 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -97,19 +133,42 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#task-1-acquire-olympedia-data" id="toc-task-1-acquire-olympedia-data" class="nav-link" data-scroll-target="#task-1-acquire-olympedia-data">Task 1: Acquire Olympedia Data</a></li>
+  <li><a href="#task-2-standardize-and-clean-countries" id="toc-task-2-standardize-and-clean-countries" class="nav-link" data-scroll-target="#task-2-standardize-and-clean-countries">Task 2: Standardize and Clean Countries</a>
+  <ul class="collapse">
+  <li><a href="#effect-1-us-baseline-performance" id="toc-effect-1-us-baseline-performance" class="nav-link" data-scroll-target="#effect-1-us-baseline-performance">Effect 1: US Baseline Performance</a></li>
+  <li><a href="#effect-2-host-country-effect" id="toc-effect-2-host-country-effect" class="nav-link" data-scroll-target="#effect-2-host-country-effect">Effect 2: Host Country Effect</a></li>
+  <li><a href="#effect-3-new-sport-effect" id="toc-effect-3-new-sport-effect" class="nav-link" data-scroll-target="#effect-3-new-sport-effect">Effect 3: New Sport Effect</a></li>
+  </ul></li>
+  <li><a href="#task-4-statistical-inference" id="toc-task-4-statistical-inference" class="nav-link" data-scroll-target="#task-4-statistical-inference">Task 4: Statistical Inference</a></li>
+  <li><a href="#task-5-monte-carlo-forecast" id="toc-task-5-monte-carlo-forecast" class="nav-link" data-scroll-target="#task-5-monte-carlo-forecast">Task 5: Monte Carlo Forecast</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Mini-Project Placeholder</h1>
+<h1 class="title">Mini-Project #04: Going for the Gold</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Noshin (Ira) Rahman </p>
+          </div>
+  </div>
     
   
     
@@ -120,9 +179,3148 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This is a placeholder for STA9750 Mini-Project 4. Check back soon for more!</p>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rvest)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(infer)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(necountries)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>DATA_DIR <span class="ot">&lt;-</span> fs<span class="sc">::</span><span class="fu">path</span>(<span class="st">"data"</span>, <span class="st">"mp04"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(DATA_DIR, <span class="at">recurse =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Download each Olympedia page at most once, slowly; read from cache afterward.</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>slow_download <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">slowly</span>(download.file, purrr<span class="sc">::</span><span class="fu">rate_delay</span>(<span class="at">pause =</span> <span class="dv">5</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>read_olympedia <span class="ot">&lt;-</span> <span class="cf">function</span>(url, ...) {</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">str_starts</span>(url, <span class="st">"/"</span>)) url <span class="ot">&lt;-</span> <span class="fu">str_remove</span>(url, <span class="st">"/"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  cache_dir <span class="ot">&lt;-</span> fs<span class="sc">::</span><span class="fu">path</span>(DATA_DIR, <span class="st">"olympedia_cache"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>fs<span class="sc">::</span><span class="fu">dir_exists</span>(cache_dir)) fs<span class="sc">::</span><span class="fu">dir_create</span>(cache_dir)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  cache_path <span class="ot">&lt;-</span> fs<span class="sc">::</span><span class="fu">path</span>(cache_dir,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>                         url <span class="sc">|&gt;</span> <span class="fu">as.character</span>() <span class="sc">|&gt;</span> <span class="fu">str_replace_all</span>(<span class="st">"/"</span>, <span class="st">"_"</span>))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>fs<span class="sc">::</span><span class="fu">file_exists</span>(cache_path)) {</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    src_url <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"https://www.olympedia.org/"</span>, url)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slow_download</span>(src_url, cache_path, <span class="at">mode =</span> <span class="st">"wb"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_html</span>(cache_path)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="task-1-acquire-olympedia-data" class="level2">
+<h2 class="anchored" data-anchor-id="task-1-acquire-olympedia-data">Task 1: Acquire Olympedia Data</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>parse_editions <span class="ot">&lt;-</span> <span class="cf">function</span>(tbl, season) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  text_cols <span class="ot">&lt;-</span> tbl <span class="sc">|&gt;</span> <span class="fu">html_table</span>()</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  rows <span class="ot">&lt;-</span> tbl <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">"tr"</span>) <span class="sc">|&gt;</span> <span class="fu">tail</span>(<span class="sc">-</span><span class="dv">1</span>)   <span class="co"># drop header row</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  edition_id <span class="ot">&lt;-</span> rows <span class="sc">|&gt;</span> <span class="fu">map_chr</span>(\(tr) tr <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">"a"</span>)   <span class="sc">|&gt;</span> <span class="fu">html_attr</span>(<span class="st">"href"</span>))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  flag_url   <span class="ot">&lt;-</span> rows <span class="sc">|&gt;</span> <span class="fu">map_chr</span>(\(tr) tr <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">"img"</span>) <span class="sc">|&gt;</span> <span class="fu">html_attr</span>(<span class="st">"src"</span>))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">season         =</span> season,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">olympiad_roman =</span> text_cols<span class="sc">$</span><span class="st">`</span><span class="at">#</span><span class="st">`</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">year           =</span> text_cols<span class="sc">$</span>Year,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">city           =</span> text_cols<span class="sc">$</span>City,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">edition_id     =</span> edition_id <span class="sc">|&gt;</span> <span class="fu">str_remove</span>(<span class="st">"/editions/"</span>) <span class="sc">|&gt;</span> <span class="fu">as.integer</span>(),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">host_code      =</span> flag_url <span class="sc">|&gt;</span> <span class="fu">basename</span>() <span class="sc">|&gt;</span> <span class="fu">str_remove</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">.svg$"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">olympiad_num =</span> <span class="fu">suppressWarnings</span>(<span class="fu">as.integer</span>(<span class="fu">as.roman</span>(olympiad_roman))))</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>editions_page <span class="ot">&lt;-</span> <span class="fu">read_olympedia</span>(<span class="st">"editions"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>summer_tbl <span class="ot">&lt;-</span> editions_page <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">"table"</span>) <span class="sc">|&gt;</span> _[[<span class="dv">1</span>]]</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>winter_tbl <span class="ot">&lt;-</span> editions_page <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">"table"</span>) <span class="sc">|&gt;</span> _[[<span class="dv">2</span>]]</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>EDITIONS <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">parse_editions</span>(summer_tbl, <span class="st">"Summer"</span>),</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">parse_editions</span>(winter_tbl, <span class="st">"Winter"</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>EDITIONS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 64 × 7
+   season olympiad_roman  year city        edition_id host_code olympiad_num
+   &lt;chr&gt;  &lt;chr&gt;          &lt;int&gt; &lt;chr&gt;            &lt;int&gt; &lt;chr&gt;            &lt;int&gt;
+ 1 Summer I               1896 Athina               1 GRE                  1
+ 2 Summer II              1900 Paris                2 FRA                  2
+ 3 Summer III             1904 St. Louis            3 USA                  3
+ 4 Summer IV              1908 London               5 GBR                  4
+ 5 Summer V               1912 Stockholm            6 SWE                  5
+ 6 Summer VI              1916 Berlin              50 GER                  6
+ 7 Summer VII             1920 Antwerpen            7 BEL                  7
+ 8 Summer VIII            1924 Paris                8 FRA                  8
+ 9 Summer IX              1928 Amsterdam            9 NED                  9
+10 Summer X               1932 Los Angeles         10 USA                 10
+# ℹ 54 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sport codes contested at a given edition (e.g., "ATH", "SWM", ...).</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>read_edition_sports <span class="ot">&lt;-</span> <span class="cf">function</span>(edition_id) {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_olympedia</span>(<span class="fu">str_c</span>(<span class="st">"editions/"</span>, edition_id)) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_elements</span>(<span class="st">"a"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_attr</span>(<span class="st">"href"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_subset</span>(<span class="fu">str_c</span>(<span class="st">"^/editions/"</span>, edition_id, <span class="st">"/sports/"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_extract</span>(<span class="st">"[A-Z]+$"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">unique</span>()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Medal-by-country table for one sport at one edition.</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>read_sport_medals <span class="ot">&lt;-</span> <span class="cf">function</span>(edition_id, sport_code) {</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  tables <span class="ot">&lt;-</span> <span class="fu">read_olympedia</span>(<span class="fu">str_c</span>(<span class="st">"editions/"</span>, edition_id, <span class="st">"/sports/"</span>, sport_code)) <span class="sc">|&gt;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_elements</span>(<span class="st">"table"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(tables) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="fu">tibble</span>())</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># The medal table is the one with NOC + Gold/Silver/Bronze/Total columns.</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  is_medal <span class="ot">&lt;-</span> tables <span class="sc">|&gt;</span> <span class="fu">map_lgl</span>(\(t) {</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    nm <span class="ot">&lt;-</span> <span class="fu">names</span>(<span class="fu">html_table</span>(t))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">all</span>(<span class="fu">c</span>(<span class="st">"NOC"</span>, <span class="st">"Gold"</span>, <span class="st">"Silver"</span>, <span class="st">"Bronze"</span>, <span class="st">"Total"</span>) <span class="sc">%in%</span> nm)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">any</span>(is_medal)) <span class="fu">return</span>(<span class="fu">tibble</span>())</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  tab <span class="ot">&lt;-</span> tables[is_medal][[<span class="dv">1</span>]] <span class="sc">|&gt;</span> <span class="fu">html_table</span>()</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">edition_id =</span> edition_id,</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">sport      =</span> sport_code,</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">noc_code   =</span> tab[[<span class="dv">2</span>]],                 <span class="co"># 2nd column is the 3-letter code</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">gold       =</span> <span class="fu">as.integer</span>(tab<span class="sc">$</span>Gold),</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">silver     =</span> <span class="fu">as.integer</span>(tab<span class="sc">$</span>Silver),</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">bronze     =</span> <span class="fu">as.integer</span>(tab<span class="sc">$</span>Bronze),</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">total      =</span> <span class="fu">as.integer</span>(tab<span class="sc">$</span>Total)</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(noc_code, <span class="st">"^[A-Z]{3}$"</span>))   <span class="co"># drop any totals/footnote rows</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>safe_sports <span class="ot">&lt;-</span> <span class="fu">possibly</span>(read_edition_sports, <span class="at">otherwise =</span> <span class="fu">character</span>(<span class="dv">0</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>EDITION_SPORTS <span class="ot">&lt;-</span> EDITIONS <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sport =</span> <span class="fu">map</span>(edition_id, safe_sports)) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest</span>(sport)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>safe_medals <span class="ot">&lt;-</span> <span class="fu">possibly</span>(read_sport_medals, <span class="at">otherwise =</span> <span class="fu">tibble</span>())</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>PAIRS <span class="ot">&lt;-</span> EDITION_SPORTS <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">1960</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>MEDALS <span class="ot">&lt;-</span> <span class="fu">map2</span>(PAIRS<span class="sc">$</span>edition_id, PAIRS<span class="sc">$</span>sport, safe_medals) <span class="sc">|&gt;</span> <span class="fu">list_rbind</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>MEDALS_FULL <span class="ot">&lt;-</span> MEDALS <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(EDITIONS, <span class="at">by =</span> <span class="st">"edition_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(season, year, city, host_code, edition_id, olympiad_num,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>         sport, noc_code, gold, silver, bronze, total)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(MEDALS_FULL)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 6,673
+Columns: 12
+$ season       &lt;chr&gt; "Summer", "Summer", "Summer", "Summer", "Summer", "Summer…
+$ year         &lt;int&gt; 1960, 1960, 1960, 1960, 1960, 1960, 1960, 1960, 1960, 196…
+$ city         &lt;chr&gt; "Roma", "Roma", "Roma", "Roma", "Roma", "Roma", "Roma", "…
+$ host_code    &lt;chr&gt; "ITA", "ITA", "ITA", "ITA", "ITA", "ITA", "ITA", "ITA", "…
+$ edition_id   &lt;int&gt; 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 1…
+$ olympiad_num &lt;int&gt; 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 1…
+$ sport        &lt;chr&gt; "GAR", "GAR", "GAR", "GAR", "GAR", "GAR", "GAR", "EDR", "…
+$ noc_code     &lt;chr&gt; "URS", "JPN", "TCH", "FIN", "ITA", "BUL", "ROU", "URS", "…
+$ gold         &lt;int&gt; 10, 4, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,…
+$ silver       &lt;int&gt; 8, 2, 1, 0, 1, 0, 0, 0, 1, 0, 2, 1, 0, 0, 0, 1, 1, 0, 0, …
+$ bronze       &lt;int&gt; 8, 3, 0, 0, 2, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, …
+$ total        &lt;int&gt; 26, 9, 2, 1, 3, 1, 1, 1, 1, 1, 3, 2, 2, 1, 1, 1, 1, 1, 1,…</code></pre>
+</div>
+</div>
+</section>
+<section id="task-2-standardize-and-clean-countries" class="level2">
+<h2 class="anchored" data-anchor-id="task-2-standardize-and-clean-countries">Task 2: Standardize and Clean Countries</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>WORLD <span class="ot">&lt;-</span> <span class="fu">countries</span>()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># what columns and code formats does necountries give us?</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>WORLD <span class="sc">|&gt;</span> <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span> <span class="fu">glimpse</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 199
+Columns: 15
+$ iso2      &lt;chr&gt; "AF", "AL", "DZ", "AD", "AO", "AG", "AR", "AM", "AU", "AT", …
+$ iso3      &lt;chr&gt; "AFG", "ALB", "DZA", "AND", "AGO", "ATG", "ARG", "ARM", "AUS…
+$ type      &lt;fct&gt; main, main, main, main, main, main, main, main, main, main, …
+$ country   &lt;chr&gt; "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "A…
+$ sovereign &lt;chr&gt; "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "A…
+$ capital   &lt;chr&gt; "Kabul", "Tirana", "Algiers", "Andorra", "Luanda", "Saint Jo…
+$ status    &lt;chr&gt; "member", "member", "member", "member", "member", "member", …
+$ region    &lt;chr&gt; "Asia", "Europe", "Africa", "Europe", "Africa", "Americas", …
+$ subregion &lt;chr&gt; "Southern Asia", "Southern Europe", "Northern Africa", "Sout…
+$ wbregion  &lt;chr&gt; "South Asia", "Europe &amp; Central Asia", "Middle East &amp; North …
+$ pop       &lt;dbl&gt; 38041754, 2854191, 43053054, 77142, 31825295, 97118, 4493871…
+$ gdp       &lt;int&gt; 19291, 15279, 171091, 3154, 88815, 1661, 445445, 13672, 1396…
+$ economy   &lt;chr&gt; "7. Least developed region", "6. Developing region", "6. Dev…
+$ income    &lt;chr&gt; "5. Low income", "4. Lower middle income", "3. Upper middle …
+$ point     &lt;POINT [°]&gt; POINT (69.18131 34.51864), POINT (19.81888 41.32754), …</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Olympedia codes with no matching ISO3 in necountries, by medal volume.</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>MEDALS_FULL <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">anti_join</span>(WORLD, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"noc_code"</span> <span class="ot">=</span> <span class="st">"iso3"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(noc_code, <span class="at">wt =</span> total, <span class="at">sort =</span> <span class="cn">TRUE</span>, <span class="at">name =</span> <span class="st">"medals"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="cn">Inf</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 62 × 2
+   noc_code medals
+   &lt;chr&gt;     &lt;int&gt;
+ 1 URS        1019
+ 2 GER         834
+ 3 GDR         519
+ 4 NED         424
+ 5 SUI         262
+ 6 FRG         243
+ 7 BUL         233
+ 8 EUN         135
+ 9 DEN         118
+10 ROC         118
+11 TCH         103
+12 IRI          75
+13 GRE          72
+14 YUG          71
+15 CRO          59
+16 SLO          59
+17 RSA          45
+18 TPE          43
+19 INA          40
+20 MGL          31
+21 LAT          29
+22 NGR          27
+23 POR          26
+24 ALG          20
+25 BAH          15
+26 MAS          15
+27 HKG          13
+28 PHI          13
+29 PUR          11
+30 SCG           9
+31 CHI           8
+32 ZIM           8
+33 AIN           6
+34 GRN           5
+35 IOA           5
+36 KOS           5
+37 VIE           5
+38 BOT           4
+39 CRC           4
+40 KSA           4
+41 GUA           3
+42 KUW           3
+43 ZAM           3
+44 BER           2
+45 NIG           2
+46 TAN           2
+47 UAE           2
+48 UAR           2
+49 URU           2
+50 WIF           2
+51 AHO           1
+52 BAR           1
+53 BUR           1
+54 EOR           1
+55 ISV           1
+56 MRI           1
+57 PAR           1
+58 SAM           1
+59 SRI           1
+60 SUD           1
+61 TGA           1
+62 TOG           1</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Map Olympedia (IOC) codes onto the ISO3 codes necountries uses.</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Historical teams roll onto a successor state for continuity, mirroring the</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># assignment's URS -&gt; RUS (so EUN/ROC/AIN -&gt; RUS, the Germanys -&gt; DEU, etc.).</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>fix_codes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">URS =</span> <span class="st">"RUS"</span>, <span class="at">EUN =</span> <span class="st">"RUS"</span>, <span class="at">ROC =</span> <span class="st">"RUS"</span>, <span class="at">AIN =</span> <span class="st">"RUS"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">GER =</span> <span class="st">"DEU"</span>, <span class="at">FRG =</span> <span class="st">"DEU"</span>, <span class="at">GDR =</span> <span class="st">"DEU"</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">TCH =</span> <span class="st">"CZE"</span>, <span class="at">YUG =</span> <span class="st">"SRB"</span>, <span class="at">SCG =</span> <span class="st">"SRB"</span>, <span class="at">UAR =</span> <span class="st">"EGY"</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">NED =</span> <span class="st">"NLD"</span>, <span class="at">SUI =</span> <span class="st">"CHE"</span>, <span class="at">BUL =</span> <span class="st">"BGR"</span>, <span class="at">DEN =</span> <span class="st">"DNK"</span>, <span class="at">GRE =</span> <span class="st">"GRC"</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">CRO =</span> <span class="st">"HRV"</span>, <span class="at">SLO =</span> <span class="st">"SVN"</span>, <span class="at">RSA =</span> <span class="st">"ZAF"</span>, <span class="at">TPE =</span> <span class="st">"TWN"</span>, <span class="at">INA =</span> <span class="st">"IDN"</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">MGL =</span> <span class="st">"MNG"</span>, <span class="at">LAT =</span> <span class="st">"LVA"</span>, <span class="at">NGR =</span> <span class="st">"NGA"</span>, <span class="at">POR =</span> <span class="st">"PRT"</span>, <span class="at">ALG =</span> <span class="st">"DZA"</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">BAH =</span> <span class="st">"BHS"</span>, <span class="at">MAS =</span> <span class="st">"MYS"</span>, <span class="at">PHI =</span> <span class="st">"PHL"</span>, <span class="at">PUR =</span> <span class="st">"PRI"</span>, <span class="at">CHI =</span> <span class="st">"CHL"</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">ZIM =</span> <span class="st">"ZWE"</span>, <span class="at">GRN =</span> <span class="st">"GRD"</span>, <span class="at">VIE =</span> <span class="st">"VNM"</span>, <span class="at">BOT =</span> <span class="st">"BWA"</span>, <span class="at">CRC =</span> <span class="st">"CRI"</span>,</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">KSA =</span> <span class="st">"SAU"</span>, <span class="at">GUA =</span> <span class="st">"GTM"</span>, <span class="at">KUW =</span> <span class="st">"KWT"</span>, <span class="at">ZAM =</span> <span class="st">"ZMB"</span>, <span class="at">BER =</span> <span class="st">"BMU"</span>,</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">NIG =</span> <span class="st">"NER"</span>, <span class="at">TAN =</span> <span class="st">"TZA"</span>, <span class="at">UAE =</span> <span class="st">"ARE"</span>, <span class="at">URU =</span> <span class="st">"URY"</span>, <span class="at">BAR =</span> <span class="st">"BRB"</span>,</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">BUR =</span> <span class="st">"BFA"</span>, <span class="at">ISV =</span> <span class="st">"VIR"</span>, <span class="at">MRI =</span> <span class="st">"MUS"</span>, <span class="at">PAR =</span> <span class="st">"PRY"</span>, <span class="at">SRI =</span> <span class="st">"LKA"</span>,</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">SUD =</span> <span class="st">"SDN"</span>, <span class="at">TGA =</span> <span class="st">"TON"</span>, <span class="at">TOG =</span> <span class="st">"TGO"</span>, <span class="at">IRI =</span> <span class="st">"IRN"</span>, <span class="at">SAM =</span> <span class="st">"WSM"</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>MEDALS_FIXED <span class="ot">&lt;-</span> MEDALS_FULL <span class="sc">|&gt;</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">iso3      =</span> <span class="fu">coalesce</span>(<span class="fu">unname</span>(fix_codes[noc_code]), noc_code),</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">host_iso3 =</span> <span class="fu">coalesce</span>(<span class="fu">unname</span>(fix_codes[host_code]), host_code)</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="co"># What's still unmatched? Expect only special/defunct teams with tiny counts.</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>MEDALS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">anti_join</span>(WORLD, <span class="at">by =</span> <span class="st">"iso3"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(iso3, <span class="at">wt =</span> total, <span class="at">sort =</span> <span class="cn">TRUE</span>, <span class="at">name =</span> <span class="st">"medals"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9 × 2
+  iso3  medals
+  &lt;chr&gt;  &lt;int&gt;
+1 HKG       13
+2 PRI       11
+3 IOA        5
+4 KOS        5
+5 BMU        2
+6 WIF        2
+7 AHO        1
+8 EOR        1
+9 VIR        1</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>COUNTRY_MEDALS <span class="ot">&lt;-</span> MEDALS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(iso3) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">gold =</span> <span class="fu">sum</span>(gold), <span class="at">silver =</span> <span class="fu">sum</span>(silver),</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">bronze =</span> <span class="fu">sum</span>(bronze), <span class="at">total =</span> <span class="fu">sum</span>(total), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>WORLD_MEDALS <span class="ot">&lt;-</span> WORLD <span class="sc">|&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(COUNTRY_MEDALS, <span class="at">by =</span> <span class="st">"iso3"</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(WORLD_MEDALS) <span class="sc">+</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> total), <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">trans =</span> <span class="st">"log10"</span>, <span class="at">labels =</span> comma, <span class="at">na.value =</span> <span class="st">"grey90"</span>) <span class="sc">+</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># </span><span class="al">TODO</span><span class="co">: write your own title + caption</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Total medals</span><span class="sc">\n</span><span class="st">(1960-2024)"</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mp04_files/figure-html/country-medal-map-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>get_sport_names <span class="ot">&lt;-</span> <span class="cf">function</span>(edition_id) {</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  nodes <span class="ot">&lt;-</span> <span class="fu">read_olympedia</span>(<span class="fu">str_c</span>(<span class="st">"editions/"</span>, edition_id)) <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">"a"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  hrefs <span class="ot">&lt;-</span> nodes <span class="sc">|&gt;</span> <span class="fu">html_attr</span>(<span class="st">"href"</span>) <span class="sc">|&gt;</span> <span class="fu">coalesce</span>(<span class="st">""</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  keep  <span class="ot">&lt;-</span> <span class="fu">str_detect</span>(hrefs, <span class="fu">str_c</span>(<span class="st">"^/editions/"</span>, edition_id, <span class="st">"/sports/"</span>))</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">sport =</span> <span class="fu">str_extract</span>(hrefs[keep], <span class="st">"[A-Z]+$"</span>),</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">sport_name =</span> <span class="fu">html_text2</span>(nodes[keep]))</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>SPORT_NAMES <span class="ot">&lt;-</span> EDITIONS <span class="sc">|&gt;</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(olympiad_num)) <span class="sc">|&gt;</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(edition_id) <span class="sc">|&gt;</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="fu">possibly</span>(get_sport_names, <span class="fu">tibble</span>())) <span class="sc">|&gt;</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>() <span class="sc">|&gt;</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(sport)) <span class="sc">|&gt;</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">1</span>, <span class="at">by =</span> sport)   <span class="co"># one name per code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="effect-1-us-baseline-performance" class="level3">
+<h3 class="anchored" data-anchor-id="effect-1-us-baseline-performance">Effect 1: US Baseline Performance</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>US_SUMMER <span class="ot">&lt;-</span> MEDALS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(iso3 <span class="sc">==</span> <span class="st">"USA"</span>, season <span class="sc">==</span> <span class="st">"Summer"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">gold =</span> <span class="fu">sum</span>(gold), <span class="at">silver =</span> <span class="fu">sum</span>(silver),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">bronze =</span> <span class="fu">sum</span>(bronze), <span class="at">total =</span> <span class="fu">sum</span>(total), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(US_SUMMER<span class="sc">$</span>gold)   <span class="co"># avg US golds per Summer Games (inline finding)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 41.4375</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(US_SUMMER)        <span class="co"># how many Games in the 1960+ window</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 16</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(US_SUMMER, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> gold)) <span class="sc">+</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#0a3161"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#b31942"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Gold medals"</span>) <span class="sc">+</span>   <span class="co"># </span><span class="al">TODO</span><span class="co">: your own title + caption</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mp04_files/figure-html/eda-us-trend-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>MEDALS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(iso3 <span class="sc">==</span> <span class="st">"USA"</span>, season <span class="sc">==</span> <span class="st">"Summer"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(sport) <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">gold =</span> <span class="fu">sum</span>(gold), <span class="at">total =</span> <span class="fu">sum</span>(total), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(SPORT_NAMES, <span class="at">by =</span> <span class="st">"sport"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(gold)) <span class="sc">|&gt;</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sport_name, gold, total) <span class="sc">|&gt;</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">sport_name =</span> <span class="st">"Sport"</span>, <span class="at">gold =</span> <span class="st">"Gold"</span>, <span class="at">total =</span> <span class="st">"Total medals"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(gold, total), <span class="at">decimals =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="ciimeknsxo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ciimeknsxo table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ciimeknsxo thead, #ciimeknsxo tbody, #ciimeknsxo tfoot, #ciimeknsxo tr, #ciimeknsxo td, #ciimeknsxo th {
+  border-style: none;
+}
+
+#ciimeknsxo p {
+  margin: 0;
+  padding: 0;
+}
+
+#ciimeknsxo .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ciimeknsxo .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ciimeknsxo .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ciimeknsxo .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ciimeknsxo .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ciimeknsxo .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ciimeknsxo .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ciimeknsxo .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ciimeknsxo .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ciimeknsxo .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ciimeknsxo .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ciimeknsxo .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ciimeknsxo .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ciimeknsxo .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ciimeknsxo .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ciimeknsxo .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ciimeknsxo .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ciimeknsxo .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ciimeknsxo .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ciimeknsxo .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ciimeknsxo .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ciimeknsxo .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ciimeknsxo .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ciimeknsxo .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ciimeknsxo .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ciimeknsxo .gt_left {
+  text-align: left;
+}
+
+#ciimeknsxo .gt_center {
+  text-align: center;
+}
+
+#ciimeknsxo .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ciimeknsxo .gt_font_normal {
+  font-weight: normal;
+}
+
+#ciimeknsxo .gt_font_bold {
+  font-weight: bold;
+}
+
+#ciimeknsxo .gt_font_italic {
+  font-style: italic;
+}
+
+#ciimeknsxo .gt_super {
+  font-size: 65%;
+}
+
+#ciimeknsxo .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ciimeknsxo .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ciimeknsxo .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ciimeknsxo .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ciimeknsxo .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ciimeknsxo .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ciimeknsxo .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ciimeknsxo .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ciimeknsxo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="sport_name" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Sport</th>
+<th id="gold" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Gold</th>
+<th id="total" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Total medals</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="sport_name">Swimming</td>
+<td class="gt_row gt_right" headers="gold">215</td>
+<td class="gt_row gt_right" headers="total">491</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="sport_name">Athletics</td>
+<td class="gt_row gt_right" headers="gold">175</td>
+<td class="gt_row gt_right" headers="total">429</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="sport_name">Wrestling</td>
+<td class="gt_row gt_right" headers="gold">37</td>
+<td class="gt_row gt_right" headers="total">93</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="sport_name">Boxing</td>
+<td class="gt_row gt_right" headers="gold">29</td>
+<td class="gt_row gt_right" headers="total">71</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="sport_name">Shooting</td>
+<td class="gt_row gt_right" headers="gold">26</td>
+<td class="gt_row gt_right" headers="total">61</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="sport_name">Artistic Gymnastics</td>
+<td class="gt_row gt_right" headers="gold">24</td>
+<td class="gt_row gt_right" headers="total">82</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="sport_name">Basketball</td>
+<td class="gt_row gt_right" headers="gold">23</td>
+<td class="gt_row gt_right" headers="total">28</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="sport_name">Diving</td>
+<td class="gt_row gt_right" headers="gold">17</td>
+<td class="gt_row gt_right" headers="total">58</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="sport_name">Tennis</td>
+<td class="gt_row gt_right" headers="gold">14</td>
+<td class="gt_row gt_right" headers="total">26</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="sport_name">Sailing</td>
+<td class="gt_row gt_right" headers="gold">12</td>
+<td class="gt_row gt_right" headers="total">48</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="effect-2-host-country-effect" class="level3">
+<h3 class="anchored" data-anchor-id="effect-2-host-country-effect">Effect 2: Host Country Effect</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Total medals by (edition, country).</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>CBE <span class="ot">&lt;-</span> MEDALS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(edition_id, iso3) <span class="sc">|&gt;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">gold =</span> <span class="fu">sum</span>(gold), <span class="at">total =</span> <span class="fu">sum</span>(total), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co"># All held editions, with host codes standardized to ISO3.</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>EDITIONS_FIXED <span class="ot">&lt;-</span> EDITIONS <span class="sc">|&gt;</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(olympiad_num)) <span class="sc">|&gt;</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">host_iso3 =</span> <span class="fu">coalesce</span>(<span class="fu">unname</span>(fix_codes[host_code]), host_code))</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co"># For each host: their medals at home vs their prior same-season Games.</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>HOST_EFF <span class="ot">&lt;-</span> EDITIONS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(season, year) <span class="sc">|&gt;</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season) <span class="sc">|&gt;</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prev_edition_id =</span> <span class="fu">lag</span>(edition_id)) <span class="sc">|&gt;</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(CBE <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">home_gold =</span> gold, <span class="at">home_total =</span> total),</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"edition_id"</span>, <span class="st">"host_iso3"</span> <span class="ot">=</span> <span class="st">"iso3"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(CBE <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">prev_gold =</span> gold, <span class="at">prev_total =</span> total),</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"prev_edition_id"</span> <span class="ot">=</span> <span class="st">"edition_id"</span>, <span class="st">"host_iso3"</span> <span class="ot">=</span> <span class="st">"iso3"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(home_total), <span class="sc">!</span><span class="fu">is.na</span>(prev_total)) <span class="sc">|&gt;</span></span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pct_increase =</span> (home_total <span class="sc">-</span> prev_total) <span class="sc">/</span> prev_total)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(HOST_EFF<span class="sc">$</span>pct_increase)   <span class="co"># average host medal boost (inline)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.055543</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(HOST_EFF)                <span class="co"># how many host Games we can compare</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 30</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>HOST_EFF <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(pct_increase)) <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(season, year, city, host_iso3, prev_total, home_total, pct_increase) <span class="sc">|&gt;</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">season =</span> <span class="st">"Season"</span>, <span class="at">year =</span> <span class="st">"Year"</span>, <span class="at">city =</span> <span class="st">"Host city"</span>,</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">host_iso3 =</span> <span class="st">"Country"</span>, <span class="at">prev_total =</span> <span class="st">"Prior medals"</span>,</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">home_total =</span> <span class="st">"Home medals"</span>, <span class="at">pct_increase =</span> <span class="st">"% change"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_percent</span>(<span class="at">columns =</span> pct_increase, <span class="at">decimals =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="qranhyxrbj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qranhyxrbj table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#qranhyxrbj thead, #qranhyxrbj tbody, #qranhyxrbj tfoot, #qranhyxrbj tr, #qranhyxrbj td, #qranhyxrbj th {
+  border-style: none;
+}
+
+#qranhyxrbj p {
+  margin: 0;
+  padding: 0;
+}
+
+#qranhyxrbj .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#qranhyxrbj .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#qranhyxrbj .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#qranhyxrbj .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#qranhyxrbj .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#qranhyxrbj .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#qranhyxrbj .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#qranhyxrbj .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#qranhyxrbj .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#qranhyxrbj .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#qranhyxrbj .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#qranhyxrbj .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#qranhyxrbj .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#qranhyxrbj .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#qranhyxrbj .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qranhyxrbj .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#qranhyxrbj .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#qranhyxrbj .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#qranhyxrbj .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qranhyxrbj .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#qranhyxrbj .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qranhyxrbj .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#qranhyxrbj .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qranhyxrbj .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qranhyxrbj .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qranhyxrbj .gt_left {
+  text-align: left;
+}
+
+#qranhyxrbj .gt_center {
+  text-align: center;
+}
+
+#qranhyxrbj .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#qranhyxrbj .gt_font_normal {
+  font-weight: normal;
+}
+
+#qranhyxrbj .gt_font_bold {
+  font-weight: bold;
+}
+
+#qranhyxrbj .gt_font_italic {
+  font-style: italic;
+}
+
+#qranhyxrbj .gt_super {
+  font-size: 65%;
+}
+
+#qranhyxrbj .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#qranhyxrbj .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#qranhyxrbj .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#qranhyxrbj .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#qranhyxrbj .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#qranhyxrbj .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#qranhyxrbj .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#qranhyxrbj .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#qranhyxrbj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="season" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Season</th>
+<th id="year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Year</th>
+<th id="city" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Host city</th>
+<th id="host_iso3" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Country</th>
+<th id="prev_total" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Prior medals</th>
+<th id="home_total" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Home medals</th>
+<th id="pct_increase" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">% change</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1968</td>
+<td class="gt_row gt_left" headers="city">Ciudad de México</td>
+<td class="gt_row gt_left" headers="host_iso3">MEX</td>
+<td class="gt_row gt_right" headers="prev_total">1</td>
+<td class="gt_row gt_right" headers="home_total">9</td>
+<td class="gt_row gt_right" headers="pct_increase">800%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1992</td>
+<td class="gt_row gt_left" headers="city">Barcelona</td>
+<td class="gt_row gt_left" headers="host_iso3">ESP</td>
+<td class="gt_row gt_right" headers="prev_total">4</td>
+<td class="gt_row gt_right" headers="home_total">22</td>
+<td class="gt_row gt_right" headers="pct_increase">450%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">1992</td>
+<td class="gt_row gt_left" headers="city">Albertville</td>
+<td class="gt_row gt_left" headers="host_iso3">FRA</td>
+<td class="gt_row gt_right" headers="prev_total">2</td>
+<td class="gt_row gt_right" headers="home_total">9</td>
+<td class="gt_row gt_right" headers="pct_increase">350%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">2002</td>
+<td class="gt_row gt_left" headers="city">Salt Lake City</td>
+<td class="gt_row gt_left" headers="host_iso3">USA</td>
+<td class="gt_row gt_right" headers="prev_total">13</td>
+<td class="gt_row gt_right" headers="home_total">34</td>
+<td class="gt_row gt_right" headers="pct_increase">162%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">2014</td>
+<td class="gt_row gt_left" headers="city">Sochi</td>
+<td class="gt_row gt_left" headers="host_iso3">RUS</td>
+<td class="gt_row gt_right" headers="prev_total">13</td>
+<td class="gt_row gt_right" headers="home_total">29</td>
+<td class="gt_row gt_right" headers="pct_increase">123%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1976</td>
+<td class="gt_row gt_left" headers="city">Montréal</td>
+<td class="gt_row gt_left" headers="host_iso3">CAN</td>
+<td class="gt_row gt_right" headers="prev_total">5</td>
+<td class="gt_row gt_right" headers="home_total">11</td>
+<td class="gt_row gt_right" headers="pct_increase">120%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">2018</td>
+<td class="gt_row gt_left" headers="city">PyeongChang</td>
+<td class="gt_row gt_left" headers="host_iso3">KOR</td>
+<td class="gt_row gt_right" headers="prev_total">8</td>
+<td class="gt_row gt_right" headers="home_total">17</td>
+<td class="gt_row gt_right" headers="pct_increase">112%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1972</td>
+<td class="gt_row gt_left" headers="city">München</td>
+<td class="gt_row gt_left" headers="host_iso3">DEU</td>
+<td class="gt_row gt_right" headers="prev_total">51</td>
+<td class="gt_row gt_right" headers="home_total">106</td>
+<td class="gt_row gt_right" headers="pct_increase">108%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">1964</td>
+<td class="gt_row gt_left" headers="city">Innsbruck</td>
+<td class="gt_row gt_left" headers="host_iso3">AUT</td>
+<td class="gt_row gt_right" headers="prev_total">6</td>
+<td class="gt_row gt_right" headers="home_total">12</td>
+<td class="gt_row gt_right" headers="pct_increase">100%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">1998</td>
+<td class="gt_row gt_left" headers="city">Nagano</td>
+<td class="gt_row gt_left" headers="host_iso3">JPN</td>
+<td class="gt_row gt_right" headers="prev_total">5</td>
+<td class="gt_row gt_right" headers="home_total">10</td>
+<td class="gt_row gt_right" headers="pct_increase">100%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">2024</td>
+<td class="gt_row gt_left" headers="city">Paris</td>
+<td class="gt_row gt_left" headers="host_iso3">FRA</td>
+<td class="gt_row gt_right" headers="prev_total">32</td>
+<td class="gt_row gt_right" headers="home_total">62</td>
+<td class="gt_row gt_right" headers="pct_increase">94%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">2026</td>
+<td class="gt_row gt_left" headers="city">Milano-Cortina d'Ampezzo</td>
+<td class="gt_row gt_left" headers="host_iso3">ITA</td>
+<td class="gt_row gt_right" headers="prev_total">17</td>
+<td class="gt_row gt_right" headers="home_total">30</td>
+<td class="gt_row gt_right" headers="pct_increase">76%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1988</td>
+<td class="gt_row gt_left" headers="city">Seoul</td>
+<td class="gt_row gt_left" headers="host_iso3">KOR</td>
+<td class="gt_row gt_right" headers="prev_total">19</td>
+<td class="gt_row gt_right" headers="home_total">33</td>
+<td class="gt_row gt_right" headers="pct_increase">74%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">2022</td>
+<td class="gt_row gt_left" headers="city">Beijing</td>
+<td class="gt_row gt_left" headers="host_iso3">CHN</td>
+<td class="gt_row gt_right" headers="prev_total">9</td>
+<td class="gt_row gt_right" headers="home_total">15</td>
+<td class="gt_row gt_right" headers="pct_increase">67%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1964</td>
+<td class="gt_row gt_left" headers="city">Tokyo</td>
+<td class="gt_row gt_left" headers="host_iso3">JPN</td>
+<td class="gt_row gt_right" headers="prev_total">18</td>
+<td class="gt_row gt_right" headers="home_total">29</td>
+<td class="gt_row gt_right" headers="pct_increase">61%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">2008</td>
+<td class="gt_row gt_left" headers="city">Beijing</td>
+<td class="gt_row gt_left" headers="host_iso3">CHN</td>
+<td class="gt_row gt_right" headers="prev_total">63</td>
+<td class="gt_row gt_right" headers="home_total">100</td>
+<td class="gt_row gt_right" headers="pct_increase">59%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1980</td>
+<td class="gt_row gt_left" headers="city">Moskva</td>
+<td class="gt_row gt_left" headers="host_iso3">RUS</td>
+<td class="gt_row gt_right" headers="prev_total">125</td>
+<td class="gt_row gt_right" headers="home_total">195</td>
+<td class="gt_row gt_right" headers="pct_increase">56%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">2000</td>
+<td class="gt_row gt_left" headers="city">Sydney</td>
+<td class="gt_row gt_left" headers="host_iso3">AUS</td>
+<td class="gt_row gt_right" headers="prev_total">41</td>
+<td class="gt_row gt_right" headers="home_total">58</td>
+<td class="gt_row gt_right" headers="pct_increase">41%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">2020</td>
+<td class="gt_row gt_left" headers="city">Tokyo</td>
+<td class="gt_row gt_left" headers="host_iso3">JPN</td>
+<td class="gt_row gt_right" headers="prev_total">41</td>
+<td class="gt_row gt_right" headers="home_total">58</td>
+<td class="gt_row gt_right" headers="pct_increase">41%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">1994</td>
+<td class="gt_row gt_left" headers="city">Lillehammer</td>
+<td class="gt_row gt_left" headers="host_iso3">NOR</td>
+<td class="gt_row gt_right" headers="prev_total">20</td>
+<td class="gt_row gt_right" headers="home_total">26</td>
+<td class="gt_row gt_right" headers="pct_increase">30%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">1968</td>
+<td class="gt_row gt_left" headers="city">Grenoble</td>
+<td class="gt_row gt_left" headers="host_iso3">FRA</td>
+<td class="gt_row gt_right" headers="prev_total">7</td>
+<td class="gt_row gt_right" headers="home_total">9</td>
+<td class="gt_row gt_right" headers="pct_increase">29%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">2012</td>
+<td class="gt_row gt_left" headers="city">London</td>
+<td class="gt_row gt_left" headers="host_iso3">GBR</td>
+<td class="gt_row gt_right" headers="prev_total">51</td>
+<td class="gt_row gt_right" headers="home_total">65</td>
+<td class="gt_row gt_right" headers="pct_increase">27%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">1988</td>
+<td class="gt_row gt_left" headers="city">Calgary</td>
+<td class="gt_row gt_left" headers="host_iso3">CAN</td>
+<td class="gt_row gt_right" headers="prev_total">4</td>
+<td class="gt_row gt_right" headers="home_total">5</td>
+<td class="gt_row gt_right" headers="pct_increase">25%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">2004</td>
+<td class="gt_row gt_left" headers="city">Athina</td>
+<td class="gt_row gt_left" headers="host_iso3">GRC</td>
+<td class="gt_row gt_right" headers="prev_total">13</td>
+<td class="gt_row gt_right" headers="home_total">16</td>
+<td class="gt_row gt_right" headers="pct_increase">23%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">1976</td>
+<td class="gt_row gt_left" headers="city">Innsbruck</td>
+<td class="gt_row gt_left" headers="host_iso3">AUT</td>
+<td class="gt_row gt_right" headers="prev_total">5</td>
+<td class="gt_row gt_right" headers="home_total">6</td>
+<td class="gt_row gt_right" headers="pct_increase">20%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">1980</td>
+<td class="gt_row gt_left" headers="city">Lake Placid</td>
+<td class="gt_row gt_left" headers="host_iso3">USA</td>
+<td class="gt_row gt_right" headers="prev_total">10</td>
+<td class="gt_row gt_right" headers="home_total">12</td>
+<td class="gt_row gt_right" headers="pct_increase">20%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">2016</td>
+<td class="gt_row gt_left" headers="city">Rio de Janeiro</td>
+<td class="gt_row gt_left" headers="host_iso3">BRA</td>
+<td class="gt_row gt_right" headers="prev_total">17</td>
+<td class="gt_row gt_right" headers="home_total">19</td>
+<td class="gt_row gt_right" headers="pct_increase">12%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">2010</td>
+<td class="gt_row gt_left" headers="city">Vancouver</td>
+<td class="gt_row gt_left" headers="host_iso3">CAN</td>
+<td class="gt_row gt_right" headers="prev_total">24</td>
+<td class="gt_row gt_right" headers="home_total">26</td>
+<td class="gt_row gt_right" headers="pct_increase">8%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1996</td>
+<td class="gt_row gt_left" headers="city">Atlanta</td>
+<td class="gt_row gt_left" headers="host_iso3">USA</td>
+<td class="gt_row gt_right" headers="prev_total">108</td>
+<td class="gt_row gt_right" headers="home_total">101</td>
+<td class="gt_row gt_right" headers="pct_increase">−6%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">2006</td>
+<td class="gt_row gt_left" headers="city">Torino</td>
+<td class="gt_row gt_left" headers="host_iso3">ITA</td>
+<td class="gt_row gt_right" headers="prev_total">13</td>
+<td class="gt_row gt_right" headers="home_total">11</td>
+<td class="gt_row gt_right" headers="pct_increase">−15%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(HOST_EFF, <span class="fu">aes</span>(<span class="at">x =</span> prev_total, <span class="at">y =</span> home_total)) <span class="sc">+</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"#b31942"</span>) <span class="sc">+</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">str_c</span>(host_iso3, <span class="st">" "</span>, year)), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.8</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Medals at prior Games"</span>, <span class="at">y =</span> <span class="st">"Medals at home Games"</span>) <span class="sc">+</span>  <span class="co"># </span><span class="al">TODO</span><span class="co">: title</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mp04_files/figure-html/eda-host-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="effect-3-new-sport-effect" class="level3">
+<h3 class="anchored" data-anchor-id="effect-3-new-sport-effect">Effect 3: New Sport Effect</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>SPORTS_AT <span class="ot">&lt;-</span> EDITION_SPORTS <span class="sc">|&gt;</span> <span class="fu">distinct</span>(edition_id, sport)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Golds by (edition, sport, country), collapsed onto ISO3.</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>GOLD_ISO <span class="ot">&lt;-</span> MEDALS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(edition_id, sport, iso3) <span class="sc">|&gt;</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">gold =</span> <span class="fu">sum</span>(gold), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>ED_ORDER <span class="ot">&lt;-</span> EDITIONS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(season, year) <span class="sc">|&gt;</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season) <span class="sc">|&gt;</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prev_edition_id =</span> <span class="fu">lag</span>(edition_id)) <span class="sc">|&gt;</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(edition_id, season, year, city, host_iso3, prev_edition_id)</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Sports NEW at an edition (absent from the prior same-season Games),</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a><span class="co"># and whether the host won a gold in each.</span></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>NEW_SPORTS <span class="ot">&lt;-</span> ED_ORDER <span class="sc">|&gt;</span></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(prev_edition_id <span class="sc">%in%</span> SPORTS_AT<span class="sc">$</span>edition_id) <span class="sc">|&gt;</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(SPORTS_AT, <span class="at">by =</span> <span class="st">"edition_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">anti_join</span>(SPORTS_AT <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">prev_edition_id =</span> edition_id),</span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"prev_edition_id"</span>, <span class="st">"sport"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(GOLD_ISO, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"edition_id"</span>, <span class="st">"sport"</span>, <span class="st">"host_iso3"</span> <span class="ot">=</span> <span class="st">"iso3"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">host_gold =</span> <span class="fu">coalesce</span>(gold, <span class="dv">0</span>L) <span class="sc">&gt;</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(NEW_SPORTS<span class="sc">$</span>host_gold)   <span class="co"># P(host wins gold in a new sport)  (inline)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.09933775</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(NEW_SPORTS)             <span class="co"># number of new-sport appearances</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 151</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>NEW_SPORTS <span class="sc">|&gt;</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season, year, city, host_iso3) <span class="sc">|&gt;</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">new_sports =</span> <span class="fu">n</span>(),</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">host_golds_in_new =</span> <span class="fu">sum</span>(host_gold), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(host_golds_in_new)) <span class="sc">|&gt;</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">12</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">season =</span> <span class="st">"Season"</span>, <span class="at">year =</span> <span class="st">"Year"</span>, <span class="at">city =</span> <span class="st">"Host city"</span>,</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">host_iso3 =</span> <span class="st">"Country"</span>, <span class="at">new_sports =</span> <span class="st">"New sports"</span>,</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">host_golds_in_new =</span> <span class="st">"New sports w/ host gold"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(new_sports, host_golds_in_new), <span class="at">decimals =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="ehwcfodyqi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ehwcfodyqi table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ehwcfodyqi thead, #ehwcfodyqi tbody, #ehwcfodyqi tfoot, #ehwcfodyqi tr, #ehwcfodyqi td, #ehwcfodyqi th {
+  border-style: none;
+}
+
+#ehwcfodyqi p {
+  margin: 0;
+  padding: 0;
+}
+
+#ehwcfodyqi .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ehwcfodyqi .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ehwcfodyqi .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ehwcfodyqi .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ehwcfodyqi .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ehwcfodyqi .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ehwcfodyqi .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ehwcfodyqi .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ehwcfodyqi .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ehwcfodyqi .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ehwcfodyqi .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ehwcfodyqi .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ehwcfodyqi .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ehwcfodyqi .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ehwcfodyqi .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehwcfodyqi .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ehwcfodyqi .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ehwcfodyqi .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ehwcfodyqi .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehwcfodyqi .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ehwcfodyqi .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehwcfodyqi .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ehwcfodyqi .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehwcfodyqi .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ehwcfodyqi .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehwcfodyqi .gt_left {
+  text-align: left;
+}
+
+#ehwcfodyqi .gt_center {
+  text-align: center;
+}
+
+#ehwcfodyqi .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ehwcfodyqi .gt_font_normal {
+  font-weight: normal;
+}
+
+#ehwcfodyqi .gt_font_bold {
+  font-weight: bold;
+}
+
+#ehwcfodyqi .gt_font_italic {
+  font-style: italic;
+}
+
+#ehwcfodyqi .gt_super {
+  font-size: 65%;
+}
+
+#ehwcfodyqi .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ehwcfodyqi .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ehwcfodyqi .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ehwcfodyqi .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ehwcfodyqi .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ehwcfodyqi .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ehwcfodyqi .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ehwcfodyqi .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ehwcfodyqi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="season" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Season</th>
+<th id="year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Year</th>
+<th id="city" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Host city</th>
+<th id="host_iso3" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Country</th>
+<th id="new_sports" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">New sports</th>
+<th id="host_golds_in_new" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">New sports w/ host gold</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">2020</td>
+<td class="gt_row gt_left" headers="city">Tokyo</td>
+<td class="gt_row gt_left" headers="host_iso3">JPN</td>
+<td class="gt_row gt_right" headers="new_sports">7</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1964</td>
+<td class="gt_row gt_left" headers="city">Tokyo</td>
+<td class="gt_row gt_left" headers="host_iso3">JPN</td>
+<td class="gt_row gt_right" headers="new_sports">6</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1996</td>
+<td class="gt_row gt_left" headers="city">Atlanta</td>
+<td class="gt_row gt_left" headers="host_iso3">USA</td>
+<td class="gt_row gt_right" headers="new_sports">3</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1960</td>
+<td class="gt_row gt_left" headers="city">Roma</td>
+<td class="gt_row gt_left" headers="host_iso3">ITA</td>
+<td class="gt_row gt_right" headers="new_sports">3</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1972</td>
+<td class="gt_row gt_left" headers="city">München</td>
+<td class="gt_row gt_left" headers="host_iso3">DEU</td>
+<td class="gt_row gt_right" headers="new_sports">6</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1984</td>
+<td class="gt_row gt_left" headers="city">Los Angeles</td>
+<td class="gt_row gt_left" headers="host_iso3">USA</td>
+<td class="gt_row gt_right" headers="new_sports">4</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1988</td>
+<td class="gt_row gt_left" headers="city">Seoul</td>
+<td class="gt_row gt_left" headers="host_iso3">KOR</td>
+<td class="gt_row gt_right" headers="new_sports">4</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">2000</td>
+<td class="gt_row gt_left" headers="city">Sydney</td>
+<td class="gt_row gt_left" headers="host_iso3">AUS</td>
+<td class="gt_row gt_right" headers="new_sports">3</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">1964</td>
+<td class="gt_row gt_left" headers="city">Innsbruck</td>
+<td class="gt_row gt_left" headers="host_iso3">AUT</td>
+<td class="gt_row gt_right" headers="new_sports">3</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Winter</td>
+<td class="gt_row gt_right" headers="year">2002</td>
+<td class="gt_row gt_left" headers="city">Salt Lake City</td>
+<td class="gt_row gt_left" headers="host_iso3">USA</td>
+<td class="gt_row gt_right" headers="new_sports">1</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1900</td>
+<td class="gt_row gt_left" headers="city">Paris</td>
+<td class="gt_row gt_left" headers="host_iso3">FRA</td>
+<td class="gt_row gt_right" headers="new_sports">25</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="season">Summer</td>
+<td class="gt_row gt_right" headers="year">1904</td>
+<td class="gt_row gt_left" headers="city">St. Louis</td>
+<td class="gt_row gt_left" headers="host_iso3">USA</td>
+<td class="gt_row gt_right" headers="new_sports">10</td>
+<td class="gt_row gt_right" headers="host_golds_in_new">0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>NEW_SPORTS <span class="sc">|&gt;</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season, year, host_iso3) <span class="sc">|&gt;</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">new_sports =</span> <span class="fu">n</span>(), <span class="at">host_won =</span> <span class="fu">sum</span>(host_gold), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> new_sports, <span class="at">y =</span> host_won)) <span class="sc">+</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"#0a3161"</span>) <span class="sc">+</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"New sports introduced"</span>, <span class="at">y =</span> <span class="st">"New sports where host won gold"</span>) <span class="sc">+</span>  <span class="co"># </span><span class="al">TODO</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mp04_files/figure-html/eda-newsport-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="task-4-statistical-inference" class="level2">
+<h2 class="anchored" data-anchor-id="task-4-statistical-inference">Task 4: Statistical Inference</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>US_BASELINE_CI <span class="ot">&lt;-</span> US_SUMMER <span class="sc">|&gt;</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(gold, silver, bronze, total),</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">"medal"</span>, <span class="at">values_to =</span> <span class="st">"count"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nest</span>(<span class="at">.by =</span> medal) <span class="sc">|&gt;</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ci =</span> <span class="fu">map</span>(data, \(d) <span class="fu">t_test</span>(d, <span class="at">response =</span> count, <span class="at">mu =</span> <span class="dv">0</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest</span>(ci) <span class="sc">|&gt;</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(medal, estimate, lower_ci, upper_ci)</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>US_BASELINE_CI</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  medal  estimate lower_ci upper_ci
+  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 gold       41.4     35.0     47.8
+2 silver     34.3     29.2     39.4
+3 bronze     30.6     27.4     33.9
+4 total     106.      94.6    118. </code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>CBE4 <span class="ot">&lt;-</span> MEDALS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(edition_id, iso3) <span class="sc">|&gt;</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">c</span>(gold, silver, bronze, total), sum), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>HOST_EFF4 <span class="ot">&lt;-</span> EDITIONS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(season, year) <span class="sc">|&gt;</span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season) <span class="sc">|&gt;</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prev_edition_id =</span> <span class="fu">lag</span>(edition_id)) <span class="sc">|&gt;</span></span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(CBE4, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"edition_id"</span>, <span class="st">"host_iso3"</span> <span class="ot">=</span> <span class="st">"iso3"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">home_gold =</span> gold, <span class="at">home_silver =</span> silver,</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">home_bronze =</span> bronze, <span class="at">home_total =</span> total) <span class="sc">|&gt;</span></span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(CBE4, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"prev_edition_id"</span> <span class="ot">=</span> <span class="st">"edition_id"</span>, <span class="st">"host_iso3"</span> <span class="ot">=</span> <span class="st">"iso3"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">prev_gold =</span> gold, <span class="at">prev_silver =</span> silver,</span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>         <span class="at">prev_bronze =</span> bronze, <span class="at">prev_total =</span> total) <span class="sc">|&gt;</span></span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(home_total), <span class="sc">!</span><span class="fu">is.na</span>(prev_total))</span>
+<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a>HOST_LONG <span class="ot">&lt;-</span> HOST_EFF4 <span class="sc">|&gt;</span></span>
+<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(season, year, host_iso3,</span>
+<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a>         home_gold, home_silver, home_bronze, home_total,</span>
+<span id="cb39-21"><a href="#cb39-21" aria-hidden="true" tabindex="-1"></a>         prev_gold, prev_silver, prev_bronze, prev_total) <span class="sc">|&gt;</span></span>
+<span id="cb39-22"><a href="#cb39-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span><span class="fu">c</span>(season, year, host_iso3),</span>
+<span id="cb39-23"><a href="#cb39-23" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">"period"</span>, <span class="st">"medal"</span>), <span class="at">names_sep =</span> <span class="st">"_"</span>,</span>
+<span id="cb39-24"><a href="#cb39-24" aria-hidden="true" tabindex="-1"></a>               <span class="at">values_to =</span> <span class="st">"count"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb39-25"><a href="#cb39-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> period, <span class="at">values_from =</span> count) <span class="sc">|&gt;</span></span>
+<span id="cb39-26"><a href="#cb39-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(prev <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb39-27"><a href="#cb39-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pct_increase =</span> (home <span class="sc">-</span> prev) <span class="sc">/</span> prev)</span>
+<span id="cb39-28"><a href="#cb39-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-29"><a href="#cb39-29" aria-hidden="true" tabindex="-1"></a>HOST_CI <span class="ot">&lt;-</span> HOST_LONG <span class="sc">|&gt;</span></span>
+<span id="cb39-30"><a href="#cb39-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nest</span>(<span class="at">.by =</span> medal) <span class="sc">|&gt;</span></span>
+<span id="cb39-31"><a href="#cb39-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ci =</span> <span class="fu">map</span>(data, \(d) <span class="fu">t_test</span>(d, <span class="at">response =</span> pct_increase, <span class="at">mu =</span> <span class="dv">0</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb39-32"><a href="#cb39-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest</span>(ci) <span class="sc">|&gt;</span></span>
+<span id="cb39-33"><a href="#cb39-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(medal, estimate, lower_ci, upper_ci)</span>
+<span id="cb39-34"><a href="#cb39-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-35"><a href="#cb39-35" aria-hidden="true" tabindex="-1"></a>HOST_CI</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  medal  estimate lower_ci upper_ci
+  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 gold      1.88     0.843    2.91 
+2 silver    0.751    0.223    1.28 
+3 bronze    0.450    0.179    0.721
+4 total     1.06     0.446    1.67 </code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The raw percent increase is inflated by small hosts (tiny denominators).</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co"># The US is an established power, so estimate the host effect from hosts that</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="co"># were already strong (&gt;= 30 prior medals), dropping the boycott-hit 1980/1984.</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>HOST_SIZE <span class="ot">&lt;-</span> HOST_EFF4 <span class="sc">|&gt;</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(season, year, host_iso3, <span class="at">host_prev_total =</span> prev_total)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>HOST_CI_BIG <span class="ot">&lt;-</span> HOST_LONG <span class="sc">|&gt;</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(HOST_SIZE, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"season"</span>, <span class="st">"year"</span>, <span class="st">"host_iso3"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(host_prev_total <span class="sc">&gt;=</span> <span class="dv">30</span>, <span class="sc">!</span>year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1980</span>, <span class="dv">1984</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nest</span>(<span class="at">.by =</span> medal) <span class="sc">|&gt;</span></span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ci =</span> <span class="fu">map</span>(data, \(d) <span class="fu">t_test</span>(d, <span class="at">response =</span> pct_increase, <span class="at">mu =</span> <span class="dv">0</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest</span>(ci) <span class="sc">|&gt;</span></span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(medal, estimate, lower_ci, upper_ci)</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>HOST_CI_BIG</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  medal  estimate lower_ci upper_ci
+  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 gold      0.729    0.332    1.13 
+2 silver    0.731    0.156    1.31 
+3 bronze    0.373   -0.305    1.05 
+4 total     0.520    0.159    0.882</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>MEDAL_ISO <span class="ot">&lt;-</span> MEDALS_FIXED <span class="sc">|&gt;</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(edition_id, sport, iso3) <span class="sc">|&gt;</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">c</span>(gold, silver, bronze, total), sum), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>NEW_SPORTS4 <span class="ot">&lt;-</span> ED_ORDER <span class="sc">|&gt;</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(prev_edition_id <span class="sc">%in%</span> SPORTS_AT<span class="sc">$</span>edition_id) <span class="sc">|&gt;</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(SPORTS_AT, <span class="at">by =</span> <span class="st">"edition_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">anti_join</span>(SPORTS_AT <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">prev_edition_id =</span> edition_id),</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"prev_edition_id"</span>, <span class="st">"sport"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(MEDAL_ISO, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"edition_id"</span>, <span class="st">"sport"</span>, <span class="st">"host_iso3"</span> <span class="ot">=</span> <span class="st">"iso3"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>    edition_id, sport,</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">gold   =</span> <span class="fu">coalesce</span>(gold, <span class="dv">0</span>)   <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">silver =</span> <span class="fu">coalesce</span>(silver, <span class="dv">0</span>) <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">bronze =</span> <span class="fu">coalesce</span>(bronze, <span class="dv">0</span>) <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">total  =</span> <span class="fu">coalesce</span>(total, <span class="dv">0</span>)  <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a>NEWSPORT_CI <span class="ot">&lt;-</span> NEW_SPORTS4 <span class="sc">|&gt;</span></span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(gold, silver, bronze, total),</span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">"medal"</span>, <span class="at">values_to =</span> <span class="st">"win"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nest</span>(<span class="at">.by =</span> medal) <span class="sc">|&gt;</span></span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate =</span> <span class="fu">map_dbl</span>(data, \(d) <span class="fu">mean</span>(d<span class="sc">$</span>win)),</span>
+<span id="cb43-25"><a href="#cb43-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci       =</span> <span class="fu">map</span>(data, \(d) <span class="fu">prop_test</span>(d, win <span class="sc">~</span> <span class="cn">NULL</span>, <span class="at">success =</span> <span class="st">"TRUE"</span>))</span>
+<span id="cb43-26"><a href="#cb43-26" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb43-27"><a href="#cb43-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest</span>(ci) <span class="sc">|&gt;</span></span>
+<span id="cb43-28"><a href="#cb43-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(medal, estimate, lower_ci, upper_ci)</span>
+<span id="cb43-29"><a href="#cb43-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-30"><a href="#cb43-30" aria-hidden="true" tabindex="-1"></a>NEWSPORT_CI</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  medal  estimate lower_ci upper_ci
+  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 gold     0.0993   0.0586    0.161
+2 silver   0.113    0.0689    0.177
+3 bronze   0.0728   0.0388    0.130
+4 total    0.152    0.101     0.222</code></pre>
+</div>
+</div>
+<section id="task-5" class="level4">
+<h4 class="anchored" data-anchor-id="task-5">Task 5</h4>
+</section>
+</section>
+<section id="task-5-monte-carlo-forecast" class="level2">
+<h2 class="anchored" data-anchor-id="task-5-monte-carlo-forecast">Task 5: Monte Carlo Forecast</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>MODEL <span class="ot">&lt;-</span> US_BASELINE_CI <span class="sc">|&gt;</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(medal, <span class="at">base_lo =</span> lower_ci, <span class="at">base_hi =</span> upper_ci) <span class="sc">|&gt;</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(HOST_CI_BIG <span class="sc">|&gt;</span> <span class="fu">select</span>(medal, <span class="at">host_lo =</span> lower_ci, <span class="at">host_hi =</span> upper_ci), <span class="at">by =</span> <span class="st">"medal"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(NEWSPORT_CI <span class="sc">|&gt;</span> <span class="fu">select</span>(medal, <span class="at">new_lo =</span> lower_ci, <span class="at">new_hi =</span> upper_ci), <span class="at">by =</span> <span class="st">"medal"</span>)</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Turn each 95% CI into the normal mean/sd the assignment's method assumes.</span></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>sd_from_ci <span class="ot">&lt;-</span> <span class="cf">function</span>(lo, hi) (hi <span class="sc">-</span> lo) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>))</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">9750</span>)</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fl">1e6</span></span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>NEW_EVENTS <span class="ot">&lt;-</span> <span class="dv">22</span></span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>FORECAST <span class="ot">&lt;-</span> MODEL <span class="sc">|&gt;</span></span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sim =</span> <span class="fu">pmap</span>(<span class="fu">list</span>(base_lo, base_hi, host_lo, host_hi, new_lo, new_hi),</span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a>    \(bl, bh, hl, hh, nl, nh) {</span>
+<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a>      base <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, (bl <span class="sc">+</span> bh) <span class="sc">/</span> <span class="dv">2</span>, <span class="fu">sd_from_ci</span>(bl, bh))</span>
+<span id="cb45-17"><a href="#cb45-17" aria-hidden="true" tabindex="-1"></a>      host <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, (hl <span class="sc">+</span> hh) <span class="sc">/</span> <span class="dv">2</span>, <span class="fu">sd_from_ci</span>(hl, hh))</span>
+<span id="cb45-18"><a href="#cb45-18" aria-hidden="true" tabindex="-1"></a>      new  <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, (nl <span class="sc">+</span> nh) <span class="sc">/</span> <span class="dv">2</span>, <span class="fu">sd_from_ci</span>(nl, nh))</span>
+<span id="cb45-19"><a href="#cb45-19" aria-hidden="true" tabindex="-1"></a>      f <span class="ot">&lt;-</span> base <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> host) <span class="sc">+</span> NEW_EVENTS <span class="sc">*</span> new</span>
+<span id="cb45-20"><a href="#cb45-20" aria-hidden="true" tabindex="-1"></a>      q <span class="ot">&lt;-</span> <span class="fu">quantile</span>(f, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.5</span>, <span class="fl">0.975</span>))</span>
+<span id="cb45-21"><a href="#cb45-21" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tibble</span>(<span class="at">low =</span> q[[<span class="dv">1</span>]], <span class="at">median =</span> q[[<span class="dv">2</span>]], <span class="at">high =</span> q[[<span class="dv">3</span>]])</span>
+<span id="cb45-22"><a href="#cb45-22" aria-hidden="true" tabindex="-1"></a>    })) <span class="sc">|&gt;</span></span>
+<span id="cb45-23"><a href="#cb45-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(medal, sim) <span class="sc">|&gt;</span></span>
+<span id="cb45-24"><a href="#cb45-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest</span>(sim)</span>
+<span id="cb45-25"><a href="#cb45-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-26"><a href="#cb45-26" aria-hidden="true" tabindex="-1"></a>FORECAST</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  medal    low median  high
+  &lt;chr&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 gold    55.0   73.8  94.8
+2 silver  41.2   61.8  84.7
+3 bronze  23.0   43.8  65.5
+4 total  124.   165.  209. </code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>FORECAST <span class="sc">|&gt;</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">medal =</span> <span class="st">"Medal"</span>, <span class="at">low =</span> <span class="st">"Low (2.5%)"</span>,</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">median =</span> <span class="st">"Median"</span>, <span class="at">high =</span> <span class="st">"High (97.5%)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(low, median, high), <span class="at">decimals =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fuaruseztp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fuaruseztp table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#fuaruseztp thead, #fuaruseztp tbody, #fuaruseztp tfoot, #fuaruseztp tr, #fuaruseztp td, #fuaruseztp th {
+  border-style: none;
+}
+
+#fuaruseztp p {
+  margin: 0;
+  padding: 0;
+}
+
+#fuaruseztp .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#fuaruseztp .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#fuaruseztp .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#fuaruseztp .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#fuaruseztp .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#fuaruseztp .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#fuaruseztp .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#fuaruseztp .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#fuaruseztp .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#fuaruseztp .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#fuaruseztp .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#fuaruseztp .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#fuaruseztp .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#fuaruseztp .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#fuaruseztp .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fuaruseztp .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#fuaruseztp .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#fuaruseztp .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#fuaruseztp .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fuaruseztp .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#fuaruseztp .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fuaruseztp .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#fuaruseztp .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fuaruseztp .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fuaruseztp .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fuaruseztp .gt_left {
+  text-align: left;
+}
+
+#fuaruseztp .gt_center {
+  text-align: center;
+}
+
+#fuaruseztp .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#fuaruseztp .gt_font_normal {
+  font-weight: normal;
+}
+
+#fuaruseztp .gt_font_bold {
+  font-weight: bold;
+}
+
+#fuaruseztp .gt_font_italic {
+  font-style: italic;
+}
+
+#fuaruseztp .gt_super {
+  font-size: 65%;
+}
+
+#fuaruseztp .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#fuaruseztp .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#fuaruseztp .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#fuaruseztp .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#fuaruseztp .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#fuaruseztp .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#fuaruseztp .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#fuaruseztp .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#fuaruseztp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="medal" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Medal</th>
+<th id="low" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Low (2.5%)</th>
+<th id="median" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Median</th>
+<th id="high" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">High (97.5%)</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="medal">gold</td>
+<td class="gt_row gt_right" headers="low">55</td>
+<td class="gt_row gt_right" headers="median">74</td>
+<td class="gt_row gt_right" headers="high">95</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="medal">silver</td>
+<td class="gt_row gt_right" headers="low">41</td>
+<td class="gt_row gt_right" headers="median">62</td>
+<td class="gt_row gt_right" headers="high">85</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="medal">bronze</td>
+<td class="gt_row gt_right" headers="low">23</td>
+<td class="gt_row gt_right" headers="median">44</td>
+<td class="gt_row gt_right" headers="high">66</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="medal">total</td>
+<td class="gt_row gt_right" headers="low">124</td>
+<td class="gt_row gt_right" headers="median">165</td>
+<td class="gt_row gt_right" headers="high">209</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>FORECAST <span class="sc">|&gt;</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">medal =</span> <span class="fu">fct_relevel</span>(medal, <span class="st">"gold"</span>, <span class="st">"silver"</span>, <span class="st">"bronze"</span>, <span class="st">"total"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> median, <span class="at">y =</span> <span class="fu">fct_rev</span>(medal))) <span class="sc">+</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> low, <span class="at">xmax =</span> high),</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">color =</span> <span class="st">"#0a3161"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Predicted Team USA medals, LA 2028"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span>  <span class="co"># </span><span class="al">TODO</span><span class="co">: your title</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mp04_files/figure-html/forecast-chart-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="AI Usage Statement">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>AI Usage Statement
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>[Your paragraph goes here, in your own words.]</p>
+</div>
+</div>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -1,0 +1,51 @@
+/* Dark theme for the SQ1 individual report */
+body, .quarto-container, main, #quarto-content, #quarto-document-content {
+  background-color: #0b0b0b !important;
+  color: #e6e6e6 !important;
+}
+h1, h2, h3, h4, .title, .quarto-title-meta-heading, .quarto-title-meta-contents {
+  color: #ffffff !important;
+}
+h2 { border-bottom-color: #333333 !important; }
+a { color: #f28b82; }
+a:hover { color: #F5C99A; }
+
+/* Table of contents */
+#TOC, nav#TOC a, .sidebar nav a { color: #bdbdbd !important; }
+nav#TOC a.active, .sidebar nav a.active { color: #f28b82 !important; }
+
+/* Code blocks and folded-code buttons */
+pre, code, div.sourceCode, .cell-output pre {
+  background-color: #161616 !important;
+  color: #e6e6e6 !important;
+  border-color: #2a2a2a !important;
+}
+details summary { color: #bdbdbd; }
+
+/* Callouts and tabsets */
+.callout { background-color: #141414 !important; border-color: #2a2a2a !important; }
+.callout .callout-header { background-color: #1c2a1f !important; color: #ffffff !important; }
+.nav-tabs { border-bottom-color: #333333 !important; }
+.nav-tabs .nav-link { color: #bdbdbd !important; }
+.nav-tabs .nav-link.active {
+  background-color: #161616 !important; color: #ffffff !important;
+  border-color: #333333 #333333 #161616 !important;
+}
+.tab-content { border-color: #333333 !important; }
+
+/* gt tables */
+.gt_table, .gt_table th, .gt_table td, .gt_table tr,
+.gt_heading, .gt_title, .gt_subtitle, .gt_col_headings, .gt_col_heading,
+.gt_row_group_heading, .gt_footnotes, .gt_footnote, .gt_sourcenotes {
+  background-color: transparent !important;
+  color: #e6e6e6 !important;
+  border-color: #333333 !important;
+}
+.gt_row_group_heading { background-color: #1a1a1a !important; }
+
+/* Plotly */
+.js-plotly-plot .plotly .main-svg { background: transparent !important; }
+
+/* Header banner image */
+.barrel-hero { text-align: center; margin: 0.5rem 0 1.5rem; }
+.barrel-hero img { width: 170px; max-width: 40%; }

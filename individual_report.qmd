@@ -66,21 +66,23 @@ main.content {
 
 # Crude Awakening: How Did the 2026 Rise in Oil Prices Influence U.S. Consumer Spending and Transportation?
 
-Our overarching research question is:**How did the 2026 rise in oil prices influence U.S. consumer spending and transportation?**
+**Our overarching research question is: How did the 2026 rise in oil prices influence U.S. consumer spending and transportation?**
 
 Each group member examines a different channel through which an oil price shock can affect households: restaurant spending, credit card use, vehicle miles traveled, and public transit ridership. My focus is on retail and grocery spending:
 
-**How do changes in oil prices affect consumer behavior in retail and grocery markets?**
+**SQ1: How do changes in oil prices affect consumer behavior in retail and grocery markets?**
 
 Gasoline is a necessary expense for most households. When prices rise, consumers have less money available for other purchases, which may lead to lower spending in retail and grocery categories. Grocery spending is particularly important because food is a necessity, although households can adjust their budgets by purchasing cheaper alternatives.
 
 Previous research has found mixed evidence. Gelman et al. (2023) show that changes in gasoline prices significantly affect household spending, while Aglar (2026) finds that gasoline price increases in California were associated with lower retail and food spending. However, the Kansas City Fed (2021) suggests that the relationship between oil prices and consumer spending has changed over time as U.S. oil production increased and dependence on imported oil declined. This raises the question of whether higher gasoline prices continue to affect consumer spending in 2026.
 
-To explore this relationship, I take three approaches:
+To explore this relationship, I took three approaches:
 
-**1. Examine** changes in inflation-adjusted retail and grocery spending as gasoline prices increased in 2026.
-**2. Compare** the 2026 episode with the 2022 gasoline price spike.
-**3. Estimate** the relationship using a regression model that accounts for inflation, with a block bootstrap to assess uncertainty.
+**Examine** changes in inflation-adjusted retail and grocery spending as gasoline prices increased in 2026.
+
+**Compare** the 2026 episode with the 2022 gasoline price spike.
+
+**Estimate** the relationship using a regression model that accounts for inflation, with a block bootstrap to assess uncertainty.
 
 ## Setup
 
@@ -163,19 +165,18 @@ get_fred_series <- function(series_id, start = START_DATE, refresh = FALSE) {
 }
 ```
 
-The data series below cover the three parts of  **SQ1: How do changes in oil prices affect consumer spending on retail and groceries?**
 
 #### Data Sources
 
 All data series are retrieved through FRED, although each originates from a federal statistical agency:
 
-**Retail sales:** From the U.S. Census Bureau's Advance Monthly Retail Trade Survey, which samples retail businesses and is benchmarked against the broader Monthly Retail Trade Survey. Data are reported monthly in millions of dollars and are seasonally adjusted. The most recent figures are advance estimates and may be revised as additional survey data become available.
+**Retail Sales:** From the U.S. Census Bureau's Advance Monthly Retail Trade Survey, which samples retail businesses and is bench-marked against the broader Monthly Retail Trade Survey. Data are reported monthly in millions of dollars and are seasonally adjusted. The most recent figures are advance estimates and may be revised as additional survey data become available.
 
-**Gasoline prices:** From the EIA's weekly survey of retail gasoline stations, reported as the national average price per gallon of regular gasoline.
+**Gasoline Prices:** From the EIA's weekly survey of retail gasoline stations, reported as the national average price per gallon of regular gasoline. SQ1 uses retail gasoline prices, the cost households actually face, rather than crude oil prices; a check using crude oil prices yields the same conclusion.
 
-**WTI crude oil:** The monthly average spot price of West Texas Intermediate (WTI), the U.S. benchmark for crude oil.
+**WTI Crude Oil:** The monthly average spot price of West Texas Intermediate (WTI), the U.S. benchmark for crude oil.
 
-**Consumer prices:** From the BLS Consumer Price Index (CPI), seasonally adjusted, which is used to adjust dollar sales for inflation. The gasoline CPI also provides an independent comparison with the EIA's reported pump prices.
+**Consumer Prices:** From the BLS Consumer Price Index (CPI), seasonally adjusted, which is used to adjust dollar sales for inflation. The gasoline CPI also provides an independent comparison with the EIA's reported pump prices.
 
 #### Adjusting for Inflation
 
@@ -292,15 +293,15 @@ sq1 <- monthly_long |>
 
 I assess quality in three ways: 
 
-**1.recording quality:** Are values missing, duplicated, or implausible?)
+**Recording Quality:** Are values missing, duplicated, or implausible?
 
-**2.cross-source consistency:** Does an independentagency tell the same story?
+**Cross-source Consistency:** Does an independent agency tell the same story?
 
-**3.sampling quality:** Are the most recent figures stable, or still subject to revisions.
+**Sampling Quality:** Are the most recent figures stable, or still subject to revisions.
 
 ::: {.panel-tabset}
 
-### Coverage and recording quality
+### Coverage and Recording Quality
 
 ```{r}
 #| label: quality
@@ -324,14 +325,14 @@ quality_summary |>
     n_months = "Months", n_missing = "Missing", repeated = "Repeated values"
   ) |>
   fmt_date(c(first_month, last_month), date_style = "yMMM") |>
-  tab_header(title = "SQ1 data coverage")
+  tab_header(title = "SQ1 Data Coverage")
 ```
 
 Each data series should contain one observation per month, without repeated values. The only missing observations are in the CPI series for October 2025. The two CPI series used to adjust spending for inflation were filled in during the previous section, while gasoline CPI is used only as a cross-check. The most recent months are also missing because the data have not yet been released.
 
 The repeated-values column checks for a potential data issue: identical values appearing in consecutive months. Our team found this issue in another sales series used for a different research question, where August and September 2025 had identical values, suggesting that a placeholder value may have been carried forward. Across the SQ1 data series, this check identifies `r sum(quality_summary$repeated)` consecutive repeated value(s).
 
-### Cross-check: EIA vs. BLS gasoline prices
+### Cross-Check: EIA vs. BLS Gasoline Prices
 
 The gasoline price series drives this analysis, including how the oil shock episodes are dated. To check its reliability, I compare it with the BLS gasoline CPI, an independent measure from a different federal agency. If both show similar timing and patterns in price changes, this provides confidence in the EIA data.
 
@@ -366,9 +367,9 @@ gas_check |>
   theme(legend.position = "top")
 ```
 
-The two series move almost in lockstep (correlation of `r round(gas_cor, 3)`in year-over-year terms). Small gaps are expected, since EIA surveys regular grade only while the CPI covers all grades, but the timing and scale of the spikes match. That gives confidence that the episodes defined below reflect real price shocks rather than quirks of one survey.
+The two series move almost identically (correlation of `r round(gas_cor, 3)`in year-over-year terms). Small gaps are expected, since EIA surveys regular grade only while the CPI covers all grades, but the timing and scale of the spikes match. That gives confidence that the episodes defined below reflect real price shocks rather than quirks of one survey.
 
-### Revisions and sampling
+### Revisions and Sampling
 
 Census retail sales come from a sample of firms. The newest months are estimates, revised as more responses arrive. Two choices limit the effect of revisions: year-over-year changes and indexed comparisons draw on many months, so one revised month moves results only slightly, and the episode comparison stops three months after each peak, before the newest advance figures. The latest 2026 months should still be read as provisional.
 
@@ -598,13 +599,13 @@ food_infl <- function(ep) {
 
 The episodes are identified from the data: the 2022 spike runs from a December 2021 baseline to a June 2022 peak, and the 2026 spike from a January 2026 baseline to a May 2026 peak. The 2022 baseline is the one point where the analysis reaches back before January 2022; the three months before it are shown only to confirm that spending was stable going into the shock.
 
-Three main patterns emerge from the comparison.
+**Three main patterns emerge from the comparison**
 
-First, the 2026 oil shock was larger than the 2022 episode. Gas prices peaked `r pct_signed(ep_val("2026 spike", "Gas price", at_peak))` above the pre-shock baseline in 2026, compared with `r pct_signed(ep_val("2022 spike", "Gas price", at_peak))` in 2022.
+1. The 2026 oil shock was larger than the 2022 episode. Gas prices peaked `r pct_signed(ep_val("2026 spike", "Gas price", at_peak))` above the pre-shock baseline in 2026, compared with `r pct_signed(ep_val("2022 spike", "Gas price", at_peak))` in 2022.
 
-Second, grocery spending performed better in 2026 despite the larger price increase. Three months after the peak, real grocery sales were `r pct_signed(ep_val("2026 spike", "Real grocery sales", post3))` from baseline in 2026, compared with `r pct_signed(ep_val("2022 spike", "Real grocery sales", post3))` in 2022.
+2. Grocery spending performed better in 2026 despite the larger price increase. Three months after the peak, real grocery sales were `r pct_signed(ep_val("2026 spike", "Real grocery sales", post3))` from baseline in 2026, compared with `r pct_signed(ep_val("2022 spike", "Real grocery sales", post3))` in 2022.
 
-Third, real non-gas retail spending changed very little in either episode. Three months after the peak, it was `r pct_signed(ep_val("2022 spike", "Real non-gas retail sales", post3))` in 2022 and `r pct_signed(ep_val("2026 spike", "Real non-gas retail sales", post3))` in 2026.
+3. Real non-gas retail spending changed very little in either episode. Three months after the peak, it was `r pct_signed(ep_val("2022 spike", "Real non-gas retail sales", post3))` in 2022 and `r pct_signed(ep_val("2026 spike", "Real non-gas retail sales", post3))` in 2026.
 
 The 2022 grocery decline also needs to be considered alongside food inflation. At the peak of the gas price increase, food-at-home prices were rising `r pct(food_infl("2022 spike"))` year over year in 2022, compared with `r pct(food_infl("2026 spike"))` in 2026. Real grocery sales can decline when grocery prices rise faster than consumer spending, regardless of gasoline prices. The episode comparison cannot separate these effects, which is why I use a regression analysis to examine the relationship more closely.
 
@@ -811,9 +812,11 @@ These findings are important because they suggest that households did not signif
 
 ## Future Work
 
-1. **Income and State Demographics:** Income or showing more state-level spending data would show whether the flat national total masks cutbacks among lower-income households, where prior research finds the strongest effects.
-2. **Control for the Business Cycle:** Adding unemployment or real income growth would help separate crowd-out from a shared economic upswing.
-3. **Longer Timeline:** Adding the 2008, 2011, and 2014 oil shocks would test whether consumers have become less sensitive over time, the "evolving link" described by the Kansas City Fed.
+**Income and State Demographics:** Income or showing more state-level spending data would show whether the flat national total masks cutbacks among lower-income households, where prior research finds the strongest effects.
+
+**Control for the Business Cycle:** Adding unemployment or real income growth would help separate crowd-out from a shared economic upswing.
+
+**Longer Timeline:** Adding the 2008, 2011, and 2014 oil shocks would test whether consumers have become less sensitive over time, the "evolving link" described by the Kansas City Fed.
 
 ## References
 
