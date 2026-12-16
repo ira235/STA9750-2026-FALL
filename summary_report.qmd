@@ -56,7 +56,8 @@ By examining crude oil prices and total vehicle miles traveled from January 2022
 
 One possible explanation is that driving remains a necessity for many Americans, particularly for commuting, grocery shopping, and other daily activities. Consumers who live in areas where transportation is not easily accessible rely heavily on driving. As a result, they may continue their existing driving habits despite facing higher transportation expenses.
 
-![Crude Oil Prices and Driving Activity in the U.S.](images/sq2_oil_vmt.png){fig-alt="Two-panel line chart of monthly WTI crude oil prices and total U.S. vehicle miles traveled, 2022 to 2026."}
+![Crude Oil Prices and Driving Activity in the U.S.](images/vmt_1.png){fig-alt="Two-panel line chart of monthly WTI crude oil prices and total U.S. vehicle miles traveled, 2022 to 2026."}
+![Driving Activit in 2026 vs Historical](images/vmt_2.png){fig-alt="Two-panel line chart of monthly WTI crude oil prices and total U.S. vehicle miles traveled, 2022 to 2026."}
 
 [ *Zhenyu Yuan* Read the full analysis →](https://zhenyuyuan0916.github.io/STA9750-2026-FALL/Individual_Report.html)
 
@@ -70,7 +71,8 @@ Although consumer credit balances increased during the 2026 oil price surge, the
 
 Overall, our findings suggest that rising oil prices alone may not explain changes in consumer borrowing. However, outstanding credit balances do not directly measure credit card transactions, and national data may not fully capture the financial pressure experienced by individual households.
 
-![Relationship between monthly oil price and consumer credit changes.](images/sq3_credit_correlation.png){fig-alt="Scatter plot of monthly oil price percentage changes against monthly consumer credit percentage changes, with a nearly flat regression line."}
+![Relationship between monthly oil price and consumer credit changes.](images/consumer_credit_1.png){fig-alt="Scatter plot of monthly oil price percentage changes against monthly consumer credit percentage changes, with a nearly flat regression line."}
+![Oil prices vs Consumer Credit](images/consumer_credit_2.png){fig-alt="Scatter plot of monthly oil price percentage changes against monthly consumer credit percentage changes, with a nearly flat regression line."}
 
 [*Hannatu Shehu* — Read the full individual analysis→](https://hannnatushehu.github.io/STA9750-2026-FALL/individual_report.html) (Consumer Credit and Oil Price Changes: A 2022–2026 Analysis)
 
@@ -82,7 +84,7 @@ By examining inflation-adjusted restaurant sales and crude oil prices in the Uni
 
 The fact that restaurant spending did not decline suggests that households may have absorbed higher fuel costs through their income or savings. Another possible explanation is that oil price shocks did not last long enough to change people's dining habits. However, since the data only show aggregate restaurant sales nationwide, changes such as consumers switching to cheaper restaurants or lower-income households reducing their restaurant spending may not be reflected in the data.
 
-![Real restaurant sales did not fall during either oil shock](images/sq4_restaurant_oil.png){fig-alt="Line chart indexing real oil prices and real restaurant sales to January 2022 = 100, with the 2022 and 2026 oil shocks shaded."}
+![Real restaurant sales did not fall during either oil shock](images/restaurant_spending_1.png){fig-alt="Line chart indexing real oil prices and real restaurant sales to January 2022 = 100, with the 2022 and 2026 oil shocks shaded."}
 
 [*Deokkyun Han* — Read the full analysis →](https://eric-han-baruch.github.io/STA9750-2026-FALL/individual_report.html)
 
@@ -90,11 +92,11 @@ The fact that restaurant spending did not decline suggests that households may h
 
 In order to determine if the rise in oil prices affected public transportation ridership, we looked at the Monthly Ridership data from the National Transit Database. Dating back to 2002, this spreadsheet is updated monthly with ridership trips, hours, miles, and vehicles from transportation agencies that receive federal funding. For our research, we are focusing on total “Unlinked Passenger Trips” (UPT). UPT is defined as the number of passengers who board public transportation vehicles, no matter how many vehicles they use to travel from their origin to their destination.
 
-![Monthly public transit ridership and WTI crude oil prices, 2022 to 2026](images/sq5_ridership_oil_trends.png){fig-alt="Two stacked line graphs: monthly unlinked passenger trips on top and average monthly WTI crude oil prices below, 2022 to 2026."}
+![Monthly public transit ridership and WTI crude oil prices, 2022 to 2026](images/public_transit_1.png){fig-alt="Two stacked line graphs: monthly unlinked passenger trips on top and average monthly WTI crude oil prices below, 2022 to 2026."}
 
 The two line graphs above show the trend in monthly public transit ridership, and the trend in the monthly average oil price. Monthly Ridership has been increasing overall since 2022, recovering in the aftermath of COVID-19.  This year, ridership experienced a sharp increase around the same time as oil prices did last February.
 
-![Oil Price Changes vs. Transit Ridership Changes](images/sq5_ridership_correlation.png){fig-alt="Scatter plot of monthly oil price percentage changes against transit ridership percentage changes, with a regression line; 2026 points in red and 2022 to 2025 points in blue."}
+![Oil Price Changes vs. Transit Ridership Changes](images/public_transit_2.png){fig-alt="Scatter plot of monthly oil price percentage changes against transit ridership percentage changes, with a regression line; 2026 points in red and 2022 to 2025 points in blue."}
 
 When we dug deeper into our analysis, we found a weak positive relationship between monthly oil price changes and public transit ridership changes. A 10% increase in oil prices resulted in an estimated 2.45% increase in ridership. The large amount of variation around the regression line indicates that oil prices alone were not a strong predictor of ridership growth, accounting for about 11% of overall ridership variation.This suggests that while higher fuel costs may encourage some travelers to shift toward public transportation, other economic, environmental, and operational factors have a greater influence on transit demand. When we focus solely on 2026 ridership, this correlation gets even weaker, although this is mostly due to the lack of data available.
 
@@ -108,27 +110,9 @@ Because this project examined five different aspects of consumer behavior and tr
 
 The combined index revealed that our five indicators shared some common movement, but all of them did not respond to oil prices in the same way. Changes in public transit ridership and driving activity contributed the most to the overall pattern, while spending measures showed weaker and less consistent relationships. When this overall index was compared with monthly oil price changes, the results suggested a moderate relationship between rising oil prices and broader shifts in consumer behavior and transportation choices. However, oil prices only explained a small portion of the variation in the index, indicating that other factors likely played a larger role in influencing consumer decisions during this period. A similar conclusion was reached using the composite response score, which also showed a weak relationship with oil price changes.
 
-| | PCA index | Composite score |
-|---|:-:|:-:|
-| How the five SQs are combined | First principal component (explains 39.1% of shared variation) | Equal-weight average of standardized indicators |
-| Change in index per 1-point rise in monthly oil % change | −0.038 | +0.008 |
-| p-value | 0.068 | 0.150 |
-| Share of variation explained by oil prices (R²) | 6.0% | 3.8% |
-| Months in model | 56 | 56 |
-
-: Both combined measures show only a weak link to monthly oil price changes. {#tbl-integration}
-
-| Retail & grocery | Restaurants | Consumer credit | Driving (VMT) | Public transit |
-|:-:|:-:|:-:|:-:|:-:|
-| 0.228 | −0.415 | −0.355 | −0.542 | −0.596 |
-
-: Contribution of each SQ to the PCA index (PC1 loadings). Larger absolute values contribute more; transit and driving dominate. {#tbl-loadings}
 
 ![Oil Prices and Consumer Response Score](images/integration_composite_score.png){#fig-integration fig-alt="Scatter plot of monthly oil price percent change against the composite consumer response score, with a nearly flat regression line and confidence band."}
 
-One possible explanation is that groceries, driving, and public transportation are basic necessities, so demand remains relatively stable even when oil prices increase. Non-essential spending did not decrease either. Although people usually reduce spending on dining out and non-gas retail purchases when their budgets become tighter, our data did not show this pattern. Consumer credit also continued to grow at a similar rate before and after the 2026 oil price shock. In 2022, grocery spending decreased and restaurant prices increased, but overall inflation was high, and the economy was recovering from COVID-19. In contrast, household spending showed little change in 2026 when overall inflation was relatively stable.
-
-Overall, these findings suggest that oil prices may have contributed to some changes in consumer and transportation behavior, but its influence was relatively small and not the primary driver of the patterns observed in the data. National data may not capture changes among lower-income households or in specific regions, and only a few months of data are available after the 2026 oil price shock.
 
 ***Overarching answer:***
 
@@ -136,11 +120,11 @@ By bringing together our findings on consumer spending and transportation behavi
 
 ## Limitations and Next Steps
 
-**Regional and Income Differences:** Our results rely on national totals, which can hide real hardship. Car-dependent and lower-income households spend a larger share of their budgets on fuel, so they are the most likely to have cut back. Breaking results down by state, metro area, and income would show whether the national picture masks local strain. For this, we'd need household-level card spending data and the New York Fed's Survey of Consumer Expectations.
+**Regional and Income Differences:** National totals can hide real hardship. Car-dependent and lower-income households spend more of their budgets on fuel, so they are the most likely to cut back. Household-level card spending data and the New York Fed's Survey of Consumer Expectations would show whether the national picture masks local strain.
 
-**A Longer History of Shocks:** Two episodes limit how far we can generalize. Adding the 2008 and 2011 price spikes would test whether consumers have become less sensitive to gas prices over time.
+**A Longer History of Shocks:** Adding the 2008 and 2011 price spikes would test whether consumers have become less sensitive to gas prices over time.
 
-**One Combined Model:** Each specific question was analyzed separately. A single model that tracks how each extra dollar spent on gas is split across credit, dining, retail, driving, and transit would capture trade-offs that our separate analyses cannot.
+**One Combined Model:** A single model tracking how each extra dollar spent on gas splits across credit, dining, retail, driving, and transit would capture trade-offs our separate analyses cannot.
 
 ##  Conclusion
 
