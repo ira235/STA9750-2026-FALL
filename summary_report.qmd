@@ -60,7 +60,7 @@ By examining crude oil prices and total vehicle miles traveled from January 2022
 
 One possible explanation is that driving remains a necessity for many Americans, particularly for commuting, grocery shopping, and other daily activities. Consumers who live in areas where transportation is not easily accessible rely heavily on driving. As a result, they may continue their existing driving habits despite facing higher transportation expenses.
 
-[ *Zhenyu Yuan* →](https://zhenyuyuan0916.github.io/STA9750-2026-FALL/Individual_Report.html)
+[ *Zhenyu Yuan* →](https://zhenyuyuan0916.github.io/STA9750-2026-FALL/individual_report.html)
 
 ### SQ3: How does change in oil prices affect consumer credit?
 
@@ -142,7 +142,7 @@ By bringing together our findings on consumer spending and transportation behavi
 ## Individual Reports
 
 - Retail and Grocery (Noshin Rahman): <https://ira235.github.io/STA9750-2026-FALL/individual_report.html>
-- Vehicle Miles Traveled (Zhenyu Yuan): <https://zhenyuyuan0916.github.io/STA9750-2026-FALL/Individual_Report.html>
+- Vehicle Miles Traveled (Zhenyu Yuan): <https://zhenyuyuan0916.github.io/STA9750-2026-FALL/individual_report.html>
 - Consumer Credit (Hannatu Shehu): [Consumer Credit and Oil Price Changes: A 2022–2026 Analysis](https://hannnatushehu.github.io/STA9750-2026-FALL/individual_report.html)
 - Restaurant Sales (Deokkyun Han): <https://eric-han-baruch.github.io/STA9750-2026-FALL/individual_report.html>
 - Public Transit (Nadya Thompson): <https://nadyathompson.github.io/STA9750-2026-FALL/crude_awakening_indv_report.html>
