@@ -73,9 +73,10 @@ Although consumer credit balances increased during the 2026 oil price surge, the
 Overall, our findings suggest that rising oil prices alone may not explain changes in consumer borrowing. However, outstanding credit balances do not directly measure credit card transactions, and national data may not fully capture the financial pressure experienced by individual households.
 
 ![](images/consumer_credit_1.png){fig-alt="Scatter plot of monthly oil price percentage changes against monthly consumer credit percentage changes, with a nearly flat regression line."}
+
 ![](images/consumer_credit_2.png){fig-alt="Scatter plot of monthly oil price percentage changes against monthly consumer credit percentage changes, with a nearly flat regression line."}
 
-[*Hannatu Shehu*→](https://hannnatushehu.github.io/STA9750-2026-FALL/individual_report.html)
+[*Hannatu Shehu* →](https://hannnatushehu.github.io/STA9750-2026-FALL/individual_report.html)
 
 ### SQ4: How does change in oil prices affect consumer spending at restaurants?
 
