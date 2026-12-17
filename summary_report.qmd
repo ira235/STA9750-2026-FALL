@@ -21,9 +21,9 @@ Together, we hope these five questions provide a comprehensive view of how consu
 
 ## Prior Work
 
-Previous research has consistently found that oil and gasoline prices influence both consumer spending and transportation behavior, but the magnitude and nature of these effects have changed over time. 
+Previous research has consistently found that oil and gasoline prices influence both consumer spending and transportation behavior, but the magnitude and nature of these effects have changed over time (Edelstein & Kilian, 2009). 
 
-In the past, studies observed significant reductions in driving and fuel consumption as oil costs increased, suggesting that transportation decisions are sensitive to energy prices. More recent work has argued that the relationship between oil prices and consumer spending has weakened as U.S. oil production has expanded. Other studies have continued to find meaningful effects of oil prices on household spending, indicating that energy costs can still influence broader purchasing behavior. 
+In the past, studies observed significant reductions in driving and fuel consumption as oil costs increased, suggesting that transportation decisions are sensitive to energy prices (transportation decisions are sensitive to energy prices (Levin, Lewis & Wolak, 2016). More recent work has argued that the relationship between oil prices and consumer spending has weakened as U.S. oil production has expanded (Federal Reserve Bank of Kansas City, 2021). Other studies have continued to find meaningful effects of oil prices on household spending, indicating that energy costs can still influence broader purchasing behavior (Gelman et al., 2023). 
 
 While prior research and literature provided us with valuable insights, much of it focused on either transportation outcomes or consumption outcomes in isolation and at earlier periods in time. Our study differs by looking at the most recent changes in oil prices (up to Sept. 2026), and evaluating its effects on **both** consumer behavior and transportation simultaneously. We then integrate these findings into a combined framework, providing a more comprehensive view of the current impact of oil price fluctuations.
 
@@ -110,7 +110,7 @@ When we dug deeper into our analysis, we found a weak relationship between month
 
 Because this project examined five different aspects of consumer behavior and transportation, we wanted to develop a way to look at their combined response to oil prices. To do this, we created two measures. The first measure identified the common patterns across our five indicators, then produced a single value that represented their shared movement every month. The second measure combined the indicators by giving each one equal importance and calculating an overall composite response score. Using both approaches allowed us to make our results more consistent.
 
-The combined value revealed that our five indicators shared some common patterns, but they did not behave similarly. When this value was compared with oil price changes, the results suggested a moderate relationship. However, oil prices only explained a small portion of change in the value, indicating that other factors likely played a larger role in influencing consumer decisions during this period. We reached a similar conclusion using the composite response score, which showed a weak relationship with oil price changes. 
+The combined value revealed that our five indicators shared some common patterns, but they did not behave similarly. When this value was compared with oil price changes, the results suggested a moderate relationship. However, oil prices only explained a small portion of change in the value, indicating that other factors likely played a larger role in influencing consumer decisions during this period. We reached a similar conclusion using the composite response score, which showed a weak relationship with oil price changes. Oil prices explained only about 6% of the shared index's monthly movement and 4% of the composite score, and neither result was statistically significant. 
 
 One possible explanation is that groceries, driving, and public transportation are essential, so demand remains relatively stable even when oil prices increase. However, non-essential spending did not decrease either. Although people usually reduce spending on dining out and non-gas retail purchases when their budgets become tighter, our data did not show this pattern. Consumer credit also continued to grow at a similar rate before and after the 2026 oil price shock. 
 
@@ -118,7 +118,8 @@ One possible explanation is that groceries, driving, and public transportation a
 
 ***Overarching answer:***
 
-Because this project examined five different aspects of consumer behavior and transportation, we wanted to develop a way to look at their combined response to oil prices. To do this, we created two measures.Despite the substantial increase in oil prices, we did not observe any significant change in overall consumer behavior. Consumer spending remained stable, and transportation patterns showed no clear shift toward reduced driving or increased reliance on public transportation. However, the result does not mean that consumers were unaffected by the rising oil prices. Other factors such as income, inflation, and daily necessities, may place additional financial pressure on consumer behavior. Overall, our research suggests that consumers may be less responsive to rising oil prices than expected in the short term. These findings can help businesses and policymakers better understand consumer needs and anticipate behavioral responses during periods of rising oil prices. 
+By bringing together our findings on consumer spending and transportation behavior, our research provides a broader understanding of how consumers respond to the 2026 oil price surge. Despite the substantial increase in oil prices, we did not observe any significant change in overall consumer behavior. Consumer spending remained stable, and transportation patterns showed no clear shift toward reduced driving or increased reliance on public transportation. However, the result does not mean that consumers were unaffected by the rising oil prices. Other factors such as income, inflation, and daily necessities, may place additional financial pressure on consumer behavior. Overall, our research suggests that consumers may be less responsive to rising oil prices than expected in the short term. These findings can help businesses and policymakers better understand consumer needs and anticipate behavioral responses during periods of rising oil prices.
+
 
 ## Limitations and Next Steps
 
@@ -135,6 +136,7 @@ Because this project examined five different aspects of consumer behavior and tr
 - Federal Reserve Bank of Kansas City (2021). The Evolving Link between Oil Prices and U.S. Consumer Spending.
 - Gelman, M., et al. (2023). The response of consumer spending to changes in gasoline prices. *American Economic Journal: Macroeconomics*.
 - Federal Reserve Bank of St. Louis. FRED, Federal Reserve Economic Data.
+- Levin, L., Lewis, M. S., & Wolak, F. A. (2016). High frequency evidence on the demand for gasoline. NBER Working Paper No. 22345.
 
 ## Individual Reports
 
