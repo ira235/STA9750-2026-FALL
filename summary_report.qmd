@@ -103,7 +103,7 @@ The two line graphs above show the trend in monthly public transit ridership, an
 
 When we dug deeper into our analysis, we found a weak relationship between monthly oil price changes and public transit ridership changes. A 10% increase in oil prices resulted in an estimated 2.45% increase in ridership. The points in the graph above are widely scattered, indicating that oil prices alone were not a strong predictor of ridership growth, only accounting for about 11% of overall change in ridership.This suggests that other economic, environmental, and operational factors have a greater influence on transit demand.
 
-[*Nadya Thompson* →](https://nadyathompson.github.io/STA9750-2026-FALL/crude_awakening_indv_report.html)
+[*Nadya Thompson* →](https://nadyathompson.github.io/STA9750-2026-FALL/individual_report.html)
 
 ## Bringing It Together
 
@@ -145,4 +145,4 @@ By bringing together our findings on consumer spending and transportation behavi
 - Vehicle Miles Traveled (Zhenyu Yuan): <https://zhenyuyuan0916.github.io/STA9750-2026-FALL/individual_report.html>
 - Consumer Credit (Hannatu Shehu): <https://hannnatushehu.github.io/STA9750-2026-FALL/individual_report.html>
 - Restaurant Sales (Deokkyun Han): <https://eric-han-baruch.github.io/STA9750-2026-FALL/individual_report.html>
-- Public Transit (Nadya Thompson): <https://nadyathompson.github.io/STA9750-2026-FALL/crude_awakening_indv_report.html>
+- Public Transit (Nadya Thompson): <https://nadyathompson.github.io/STA9750-2026-FALL/individual_report.html>
